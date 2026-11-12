@@ -37,7 +37,7 @@
 
 <script setup>
 import { toastStore } from '../stores/toast';
-import { X } from 'lucide-vue-next';
+import { AlertCircle, CheckCircle, Info, X } from 'lucide-vue-next';
 
 const getIcon = (type) => {
   switch (type) {

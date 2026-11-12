@@ -68,6 +68,7 @@
 <script setup>
 import { onMounted, onBeforeUnmount, ref, toRef } from 'vue';
 import { useFocusTrap } from '../composables/useFocusTrap';
+import { AlertTriangle, HelpCircle } from 'lucide-vue-next';
 
 const props = defineProps({
   isOpen: { type: Boolean, default: false },
