@@ -6,7 +6,7 @@
     >
       <div>
         <div
-          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#248900] text-white text-xs font-semibold mb-2"
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0b6fb8] text-white text-xs font-semibold mb-2"
         >
           
           <span>Panel pustakawan</span>
@@ -22,7 +22,7 @@
 
       <button
         @click="openModal('add')"
-        class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#248900] to-[#14532d] hover:brightness-[1.07] text-white text-sm font-semibold rounded-2xl shadow-[0_16px_35px_-16px_rgba(36,137,0,0.7)] transition duration-200 cursor-pointer self-start sm:self-auto"
+        class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#0b6fb8] to-[#123350] hover:brightness-[1.07] text-white text-sm font-semibold rounded-2xl shadow-[0_16px_35px_-16px_rgba(11,111,184,0.7)] transition duration-200 cursor-pointer self-start sm:self-auto"
       >
         
         <span>Tambah Ebook Baru</span>
@@ -37,7 +37,7 @@
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium text-slate-400">Total Koleksi</span>
           <div
-            class="w-9 h-9 rounded-xl bg-[#eef9e6] text-[#1c6d00] flex items-center justify-center"
+            class="w-9 h-9 rounded-xl bg-[#eaf3fb] text-[#0a5a94] flex items-center justify-center"
           >
             
           </div>
@@ -71,12 +71,12 @@
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium text-slate-400">Format EPUB</span>
           <div
-            class="w-9 h-9 rounded-xl bg-[#eef9e6] text-[#1c6d00] flex items-center justify-center"
+            class="w-9 h-9 rounded-xl bg-[#eaf3fb] text-[#0a5a94] flex items-center justify-center"
           >
             
           </div>
         </div>
-        <div class="text-2xl font-extrabold text-[#1c6d00] mt-2">
+        <div class="text-2xl font-extrabold text-[#0a5a94] mt-2">
           {{ counts.epub }}
         </div>
         <div class="text-xs text-slate-400 mt-1">Ebook interaktif</div>
@@ -182,7 +182,7 @@
                 />
                 <div
                   v-else
-                  class="flex h-16 w-12 items-end rounded-lg bg-gradient-to-br from-[#14532d] to-[#0e2f14] p-1.5 text-[10px] font-bold leading-tight text-white"
+                  class="flex h-16 w-12 items-end rounded-lg bg-gradient-to-br from-[#123350] to-[#0f2b47] p-1.5 text-[10px] font-bold leading-tight text-white"
                 >
                   <span class="line-clamp-4">{{ book.title }}</span>
                 </div>
@@ -197,14 +197,14 @@
               </td>
               <td class="px-6 py-4">
                 <span
-                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#248900] text-white"
+                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#0b6fb8] text-white"
                 >
                   {{ book.category || "Umum" }}
                 </span>
               </td>
               <td class="px-6 py-4">
                 <span
-                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#248900] text-white"
+                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#0b6fb8] text-white"
                 >
                   {{ gradeLabel(book.grade_level) }}
                 </span>
@@ -219,7 +219,7 @@
               </td>
               <td class="px-6 py-4 text-center">
                 <span
-                  class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#248900] text-white"
+                  class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#0b6fb8] text-white"
                 >
                   {{ (book.file_format || "PDF").toUpperCase() }}
                 </span>
@@ -241,7 +241,7 @@
                   <button
                     @click="openModal('edit', book)"
                     title="Edit Metadata & Berkas"
-                    class="p-2 rounded-xl text-[#1c6d00] hover:bg-[#eef9e6] transition cursor-pointer"
+                    class="p-2 rounded-xl text-[#0a5a94] hover:bg-[#eaf3fb] transition cursor-pointer"
                   >
                     <Edit3 class="w-4 h-4" />
                   </button>
@@ -461,9 +461,9 @@
 
             <!-- Upload File Ebook (PDF / EPUB) -->
             <div
-              class="p-4 rounded-2xl bg-[#eef9e6] border border-[#248900]/20"
+              class="p-4 rounded-2xl bg-[#eaf3fb] border border-[#0b6fb8]/20"
             >
-              <label class="block text-xs font-bold text-[#0e2f14] mb-1">
+              <label class="block text-xs font-bold text-[#0f2b47] mb-1">
                 {{
                   modalMode === "add"
                     ? "Berkas Ebook (PDF / EPUB)"
@@ -473,7 +473,7 @@
 
               <div
                 v-if="modalMode === 'edit' && currentFileInfo"
-                class="text-xs text-[#1c6d00] mb-2.5 flex items-center gap-2"
+                class="text-xs text-[#0a5a94] mb-2.5 flex items-center gap-2"
               >
                 <CheckCircle class="w-4 h-4 text-emerald-600" />
                 <span
@@ -487,7 +487,7 @@
                 type="file"
                 accept=".pdf,.epub"
                 @change="handleFileChange"
-                class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#248900] file:text-white hover:file:bg-[#1c6d00] cursor-pointer"
+                class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#0b6fb8] file:text-white hover:file:bg-[#0a5a94] cursor-pointer"
               />
               <p v-if="formErrors.file" class="text-xs text-rose-600 mt-1">{{ formErrors.file[0] }}</p>
               <p class="text-[11px] text-slate-400 mt-1.5">
@@ -504,14 +504,14 @@
             >
               <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
                 <span class="flex items-center gap-1.5 truncate max-w-[80%]">
-                  <FileText class="w-4 h-4 text-[#1c6d00] shrink-0" />
+                  <FileText class="w-4 h-4 text-[#0a5a94] shrink-0" />
                   Mengunggah berkas: {{ selectedFile.name }}
                 </span>
                 <span>{{ uploadProgress }}%</span>
               </div>
               <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
                 <div
-                  class="bg-[#248900] h-full transition-all duration-200 rounded-full"
+                  class="bg-[#0b6fb8] h-full transition-all duration-200 rounded-full"
                   :style="{ width: `${uploadProgress}%` }"
                 ></div>
               </div>
@@ -530,7 +530,7 @@
               <button
                 type="submit"
                 :disabled="submitting"
-                class="px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-[#248900] to-[#14532d] hover:brightness-[1.07] rounded-xl shadow-md shadow-[#248900]/25 transition flex items-center gap-2 cursor-pointer disabled:opacity-70"
+                class="px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-[#0b6fb8] to-[#123350] hover:brightness-[1.07] rounded-xl shadow-md shadow-[#0b6fb8]/25 transition flex items-center gap-2 cursor-pointer disabled:opacity-70"
               >
                 <div
                   v-if="submitting"

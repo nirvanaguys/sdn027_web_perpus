@@ -3,13 +3,13 @@
 :root {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: #0f172a;
-  --brand-900: #14532d;
-  --brand-800: #166534;
-  --brand-700: #15803d;
-  --brand-600: #248900;
-  --brand-500: #2ea300;
-  --brand-100: #dcfce7;
-  --brand-50: #eef9e6;
+  --brand-900: #123350;
+  --brand-800: #14425f;
+  --brand-700: #0f5f9c;
+  --brand-600: #0b6fb8;
+  --brand-500: #1a83cc;
+  --brand-100: #dbeafe;
+  --brand-50: #eaf3fb;
   --card-ring: rgba(15, 23, 42, 0.08);
 }
 
@@ -21,10 +21,10 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background-color: #f6f8f7;
+  background-color: #f5f7fa;
   background-image:
-    radial-gradient(900px 320px at 12% -60px, rgba(36, 137, 0, 0.08), transparent 60%),
-    radial-gradient(800px 300px at 95% 0%, rgba(20, 83, 45, 0.07), transparent 60%);
+    radial-gradient(900px 320px at 12% -60px, rgba(11, 111, 184, 0.08), transparent 60%),
+    radial-gradient(800px 300px at 95% 0%, rgba(18, 51, 80, 0.07), transparent 60%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -33,7 +33,7 @@ body {
 
 /* Selection */
 ::selection {
-  background: #248900;
+  background: #0b6fb8;
   color: #fff;
 }
 
@@ -58,7 +58,7 @@ body {
 
 /* Focus visibility for accessibility (UI only) */
 :focus-visible {
-  outline: 2px solid #248900;
+  outline: 2px solid #0b6fb8;
   outline-offset: 2px;
   border-radius: 6px;
 }

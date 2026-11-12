@@ -8,7 +8,7 @@
           alt=""
           class="hero-bg-zoom h-full w-full object-cover"
         />
-        <div class="absolute inset-0 bg-[#08170c]/78"></div>
+        <div class="absolute inset-0 bg-[#0b2338]/78"></div>
       </div>
 
       <div
@@ -25,7 +25,7 @@
 
           <!-- Subtitle -->
           <p
-            class="anim-fade-up-2 max-w-xl text-sm sm:text-base leading-relaxed text-emerald-50/90"
+            class="anim-fade-up-2 max-w-xl text-sm sm:text-base leading-relaxed text-white/90"
           >
             Website resmi perpustakaan digital SDN 027 Balikpapan Utara. Berisi
             banyak koleksi ebook yang dapat digunakan siswa dan guru sebagai
@@ -36,9 +36,9 @@
           <!-- Prominent Search Bar -->
           <div class="anim-fade-up-3 w-full max-w-2xl pt-1">
             <div
-              class="relative flex items-center gap-1 rounded-2xl border border-white/30 bg-white p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] transition-all focus-within:border-emerald-200 focus-within:ring-4 focus-within:ring-emerald-300/30"
+              class="relative flex items-center gap-1 rounded-2xl border border-white/30 bg-white p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] transition-all focus-within:border-[#7fb8e8] focus-within:ring-4 focus-within:ring-[#7fb8e8]/30"
             >
-              <div class="pl-3 text-[#1c6d00]">
+              <div class="pl-3 text-[#0a5a94]">
                 <Search class="w-5 h-5" />
               </div>
               <input
@@ -59,15 +59,15 @@
                 <X class="w-4 h-4" />
               </button>
               <span
-                class="mr-1 hidden shrink-0 items-center gap-1.5 rounded-xl bg-[#0e2f14] px-3.5 py-2.5 text-xs font-bold text-white sm:inline-flex"
+                class="mr-1 hidden shrink-0 items-center gap-1.5 rounded-xl bg-[#0f2b47] px-3.5 py-2.5 text-xs font-bold text-white sm:inline-flex"
               >
                 {{ pagination.total }} Ebook
               </span>
             </div>
             <div
-              class="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-emerald-50/85"
+              class="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-white/85"
             >
-              <span class="text-emerald-100/70"
+              <span class="text-white/70"
                 >Populer:</span
               >
               <button
@@ -100,7 +100,7 @@
     >
       <!-- Filter Bar -->
       <div
-        class="rounded-2xl border border-slate-200/80 bg-white p-3 sm:p-4 shadow-[0_20px_45px_-30px_rgba(12,36,18,0.4)] flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
+        class="rounded-2xl border border-slate-200/80 bg-white p-3 sm:p-4 shadow-[0_20px_45px_-30px_rgba(11,34,54,0.4)] flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
       >
         <!-- Format Filter Tabs -->
         <div
@@ -115,7 +115,7 @@
             class="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer"
             :class="
               selectedFormat === filter.value
-                ? 'bg-white text-[#1c6d00] shadow-sm ring-1 ring-[#248900]/25'
+                ? 'bg-white text-[#0a5a94] shadow-sm ring-1 ring-[#0b6fb8]/25'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
             "
           >
@@ -126,7 +126,7 @@
         <!-- Dropdown Filter: Category -->
         <div class="flex items-center gap-2">
           <span
-            class="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#eef9e6] text-[#1c6d00]"
+            class="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#eaf3fb] text-[#0a5a94]"
           >
             
           </span>
@@ -135,7 +135,7 @@
             id="kategori"
             v-model="selectedCategory"
             @change="fetchBooks(1)"
-            class="w-full lg:w-auto px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 font-medium focus:ring-2 focus:ring-[#248900]/40 outline-none cursor-pointer"
+            class="w-full lg:w-auto px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 font-medium focus:ring-2 focus:ring-[#0b6fb8]/40 outline-none cursor-pointer"
           >
             <option value="">Semua Kategori</option>
             <option v-for="cat in uniqueCategories" :key="cat" :value="cat">
@@ -147,7 +147,7 @@
             id="kelas"
             v-model="selectedGrade"
             @change="fetchBooks(1)"
-            class="w-full lg:w-auto px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 font-medium focus:ring-2 focus:ring-[#248900]/40 outline-none cursor-pointer"
+            class="w-full lg:w-auto px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 font-medium focus:ring-2 focus:ring-[#0b6fb8]/40 outline-none cursor-pointer"
           >
             <option value="">Semua Kelas</option>
             <option v-for="g in gradeLevels" :key="g.value" :value="g.value">
@@ -188,7 +188,7 @@
         class="rounded-3xl border border-dashed border-slate-300 bg-white p-10 sm:p-12 text-center max-w-lg mx-auto shadow-sm"
       >
         <div
-          class="w-16 h-16 rounded-2xl bg-[#eef9e6] text-[#1c6d00] flex items-center justify-center mx-auto mb-4"
+          class="w-16 h-16 rounded-2xl bg-[#eaf3fb] text-[#0a5a94] flex items-center justify-center mx-auto mb-4"
         >
           
         </div>
@@ -200,7 +200,7 @@
         </p>
         <button
           @click="resetFilters"
-          class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-[#eef9e6] text-[#1c6d00] hover:bg-[#dcefd0] transition cursor-pointer"
+          class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-[#eaf3fb] text-[#0a5a94] hover:bg-[#d6e8f7] transition cursor-pointer"
         >
           
           <span>Reset Pencarian</span>
@@ -215,11 +215,11 @@
         <article
           v-for="book in filteredBooks"
           :key="book.id"
-          class="lift group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_18px_40px_-30px_rgba(15,23,42,0.45)] hover:border-[#248900]/35 hover:shadow-[0_28px_55px_-28px_rgba(36,137,0,0.5)]"
+          class="lift group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_18px_40px_-30px_rgba(15,23,42,0.45)] hover:border-[#0b6fb8]/35 hover:shadow-[0_28px_55px_-28px_rgba(11,111,184,0.5)]"
         >
           <!-- Cover -->
           <div
-            class="relative aspect-[3/4] overflow-hidden bg-[#0e2f14] text-white"
+            class="relative aspect-[3/4] overflow-hidden bg-[#0f2b47] text-white"
           >
             <img
               v-if="book.cover_url && !brokenCovers.has(book.id)"
@@ -251,28 +251,8 @@
               </div>
             </div>
             <div
-              class="absolute inset-x-0 top-0 flex items-start justify-between p-3"
+              class="absolute inset-x-0 top-0 flex items-start justify-end p-3"
             >
-              <!-- Format Badge (PDF / EPUB / Katalog) -->
-              <span
-                v-if="book.has_ebook && book.file_format"
-                class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold text-white"
-                :class="
-                  (book.file_format || '').toLowerCase() === 'pdf'
-                    ? 'bg-[#dc2626]'
-                    : 'bg-[#2563eb]'
-                "
-              >
-                <span>{{ (book.file_format || "").toUpperCase() }}</span>
-              </span>
-              <span
-                v-else
-                class="inline-flex items-center gap-1.5 rounded-full bg-[#248900] px-2.5 py-1 text-[11px] font-semibold text-white"
-              >
-                
-                <span>Katalog</span>
-              </span>
-
               <span
                 v-if="!book.has_ebook"
                 class="inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-1 text-[11px] font-semibold text-white"
@@ -300,14 +280,14 @@
                 {{ book.category || "Umum" }}
               </span>
               <span
-                class="inline-flex items-center rounded-lg bg-[#248900] px-2.5 py-1 text-[11px] font-bold text-white"
+                class="inline-flex items-center rounded-lg bg-[#0b6fb8] px-2.5 py-1 text-[11px] font-bold text-white"
               >
                 {{ gradeLabel(book.grade_level) }}
               </span>
             </div>
 
             <h3
-              class="font-bold text-[15px] text-slate-900 group-hover:text-[#1c6d00] transition-colors line-clamp-2 leading-snug cursor-pointer"
+              class="font-bold text-[15px] text-slate-900 group-hover:text-[#0a5a94] transition-colors line-clamp-2 leading-snug cursor-pointer"
               @click="openDetail(book)"
             >
               {{ book.title }}
@@ -356,8 +336,8 @@
                 class="rounded-xl border p-2.5 transition cursor-pointer"
                 :class="
                   savedBookIds.has(book.id)
-                    ? 'border-[#248900]/30 bg-[#eef9e6] text-[#1c6d00]'
-                    : 'border-slate-200 text-slate-500 hover:border-[#248900]/30 hover:text-[#1c6d00] hover:bg-[#eef9e6]'
+                    ? 'border-[#0b6fb8]/30 bg-[#eaf3fb] text-[#0a5a94]'
+                    : 'border-slate-200 text-slate-500 hover:border-[#0b6fb8]/30 hover:text-[#0a5a94] hover:bg-[#eaf3fb]'
                 "
               >
                 <Bookmark
@@ -368,7 +348,7 @@
               <button
                 v-if="book.has_ebook"
                 @click="handleReadBook(book)"
-                class="flex items-center justify-center gap-1.5 rounded-xl bg-[#248900] px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1c6d00] cursor-pointer"
+                class="flex items-center justify-center gap-1.5 rounded-xl bg-[#0b6fb8] px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0a5a94] cursor-pointer"
               >
                 
                 <span>Baca Ebook</span>
@@ -445,7 +425,7 @@
             class="flex gap-4 p-6 text-white relative overflow-hidden"
             :class="
               selectedDetailBook.cover_url
-                ? 'bg-[#0e2f14]'
+                ? 'bg-[#0f2b47]'
                 : getCardGradient(selectedDetailBook.id)
             "
           >
@@ -547,7 +527,7 @@
             </div>
 
             <div
-              class="text-xs text-slate-600 leading-relaxed bg-[#eef9e6] p-3.5 rounded-xl border border-[#248900]/20"
+              class="text-xs text-slate-600 leading-relaxed bg-[#eaf3fb] p-3.5 rounded-xl border border-[#0b6fb8]/20"
             >
               📖 <strong>Akses Membaca:</strong> Ebook ini dapat dibaca langsung
               secara online menggunakan pembaca terintegrasi. Anda wajib masuk
@@ -566,7 +546,7 @@
                 v-if="selectedDetailBook.has_ebook"
                 type="button"
                 @click="handleReadBook(selectedDetailBook)"
-                class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#248900] hover:bg-[#1c6d00] transition flex items-center gap-2 cursor-pointer"
+                class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#0b6fb8] hover:bg-[#0a5a94] transition flex items-center gap-2 cursor-pointer"
               >
                 <span>Baca Ebook Sekarang</span>
               </button>

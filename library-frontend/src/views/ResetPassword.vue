@@ -2,15 +2,15 @@
   <div class="relative min-h-[88vh] overflow-hidden">
     <div class="absolute inset-0" aria-hidden="true">
       <img :src="schoolImg" alt="" class="h-full w-full object-cover" />
-      <div class="absolute inset-0 bg-gradient-to-br from-[#08170c]/90 via-[#0e2f14]/72 to-[#14532d]/55"></div>
+      <div class="absolute inset-0 bg-gradient-to-br from-[#0b2338]/90 via-[#0f2b47]/72 to-[#123350]/55"></div>
     </div>
 
     <div class="relative max-w-md mx-auto px-4 py-14">
-      <div class="relative overflow-hidden rounded-3xl border-2 border-[#14532d] bg-white p-7 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.6)] sm:p-8">
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#14532d] via-[#248900] to-[#8bcf78]" aria-hidden="true"></div>
+      <div class="relative overflow-hidden rounded-3xl border-2 border-[#123350] bg-white p-7 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.6)] sm:p-8">
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#123350] via-[#0b6fb8] to-[#7fb8e8]" aria-hidden="true"></div>
 
         <div class="text-center mb-6">
-          <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#248900] to-[#14532d] text-white shadow-lg shadow-[#248900]/30 mb-3">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#0b6fb8] to-[#123350] text-white shadow-lg shadow-[#0b6fb8]/30 mb-3">
             <KeyRound class="w-6 h-6" />
           </div>
           <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">
@@ -24,7 +24,7 @@
         </div>
 
         <!-- Sukses kirim tautan -->
-        <div v-if="sent" class="rounded-2xl bg-[#eef9e6] border border-[#8bcf78] p-4 text-sm text-[#1c6d00]">
+        <div v-if="sent" class="rounded-2xl bg-[#eaf3fb] border border-[#7fb8e8] p-4 text-sm text-[#0a5a94]">
           <p class="font-semibold">Tautan dikirim.</p>
           <p class="mt-1 leading-relaxed">
             Periksa kotak masuk (atau folder spam) email yang Anda masukkan. Tautan berlaku 60 menit.
@@ -45,14 +45,14 @@
                 required
                 autocomplete="email"
                 placeholder="nama@email.com"
-                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-[#248900]/50 focus:ring-2 focus:ring-[#248900]/25 outline-none transition"
+                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-[#0b6fb8]/50 focus:ring-2 focus:ring-[#0b6fb8]/25 outline-none transition"
               />
             </div>
           </div>
           <button
             :disabled="loading"
             type="submit"
-            class="w-full py-3 bg-gradient-to-r from-[#248900] to-[#14532d] hover:brightness-[1.07] text-white font-bold rounded-2xl text-sm transition shadow-lg shadow-[#248900]/30 cursor-pointer disabled:opacity-70"
+            class="w-full py-3 bg-gradient-to-r from-[#0b6fb8] to-[#123350] hover:brightness-[1.07] text-white font-bold rounded-2xl text-sm transition shadow-lg shadow-[#0b6fb8]/30 cursor-pointer disabled:opacity-70"
           >
             {{ loading ? 'Mengirim...' : 'Kirim Tautan Reset' }}
           </button>
@@ -71,7 +71,7 @@
                 required
                 autocomplete="new-password"
                 minlength="8"
-                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-[#248900]/50 focus:ring-2 focus:ring-[#248900]/25 outline-none transition"
+                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-[#0b6fb8]/50 focus:ring-2 focus:ring-[#0b6fb8]/25 outline-none transition"
               />
             </div>
           </div>
@@ -86,7 +86,7 @@
                 required
                 autocomplete="new-password"
                 minlength="8"
-                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-[#248900]/50 focus:ring-2 focus:ring-[#248900]/25 outline-none transition"
+                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:border-[#0b6fb8]/50 focus:ring-2 focus:ring-[#0b6fb8]/25 outline-none transition"
               />
             </div>
             <p class="mt-1 text-[11px] text-slate-400">Minimal 8 karakter, kombinasi huruf dan angka.</p>
@@ -94,19 +94,19 @@
           <button
             :disabled="loading"
             type="submit"
-            class="w-full py-3 bg-gradient-to-r from-[#248900] to-[#14532d] hover:brightness-[1.07] text-white font-bold rounded-2xl text-sm transition shadow-lg shadow-[#248900]/30 cursor-pointer disabled:opacity-70"
+            class="w-full py-3 bg-gradient-to-r from-[#0b6fb8] to-[#123350] hover:brightness-[1.07] text-white font-bold rounded-2xl text-sm transition shadow-lg shadow-[#0b6fb8]/30 cursor-pointer disabled:opacity-70"
           >
             {{ loading ? 'Menyimpan...' : 'Simpan Sandi Baru' }}
           </button>
         </form>
 
-        <div v-if="done" class="rounded-2xl bg-[#eef9e6] border border-[#8bcf78] p-4 text-sm text-[#1c6d00]">
+        <div v-if="done" class="rounded-2xl bg-[#eaf3fb] border border-[#7fb8e8] p-4 text-sm text-[#0a5a94]">
           <p class="font-semibold">Sandi berhasil diganti.</p>
           <p class="mt-1">Silakan masuk dengan sandi baru Anda.</p>
         </div>
 
         <p class="mt-6 text-center text-xs text-slate-500">
-          <router-link to="/login" class="font-bold text-[#1c6d00] hover:underline">Kembali ke halaman masuk</router-link>
+          <router-link to="/login" class="font-bold text-[#0a5a94] hover:underline">Kembali ke halaman masuk</router-link>
         </p>
       </div>
     </div>

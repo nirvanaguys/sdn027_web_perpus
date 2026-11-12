@@ -3,8 +3,8 @@
     <!-- Background foto sekolah sd027.jpg -->
     <div class="absolute inset-0" aria-hidden="true">
       <img :src="schoolImg" alt="" class="h-full w-full object-cover" />
-      <div class="absolute inset-0 bg-gradient-to-br from-[#08170c]/90 via-[#0e2f14]/72 to-[#14532d]/55"></div>
-      <div class="absolute inset-0 bg-[radial-gradient(700px_320px_at_20%_10%,rgba(139,207,120,0.22),transparent_65%)]"></div>
+      <div class="absolute inset-0 bg-gradient-to-br from-[#0b2338]/90 via-[#0f2b47]/72 to-[#123350]/55"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(700px_320px_at_20%_10%,rgba(127,184,232,0.22),transparent_65%)]"></div>
     </div>
 
     <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
@@ -15,7 +15,7 @@
           Perpustakaan Digital
           <span class="block">SDN 027 Balikpapan Utara</span>
         </h1>
-        <p class="mt-4 max-w-md text-sm leading-relaxed text-emerald-50/90">
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-white/90">
           Masuk untuk membaca ebook, menyimpan Reading List, dan melihat riwayat
           bacaanmu. Akun baru otomatis menjadi anggota perpustakaan.
         </p>
@@ -28,7 +28,7 @@
           Perpustakaan Digital
           <span class="block">SDN 027 Balikpapan Utara</span>
         </h1>
-        <p class="mt-3 max-w-md mx-auto text-xs leading-relaxed text-emerald-50/90">
+        <p class="mt-3 max-w-md mx-auto text-xs leading-relaxed text-white/90">
           Masuk untuk membaca ebook, menyimpan Reading List, dan melihat riwayat
           bacaanmu. Akun baru otomatis menjadi anggota perpustakaan.
         </p>
@@ -36,11 +36,11 @@
 
       <!-- Card form -->
       <div class="anim-fade-up-1 mx-auto w-full max-w-md">
-        <div class="rounded-3xl border-2 border-[#14532d] bg-white p-7 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.6)] sm:p-8 relative overflow-hidden">
-          <div class="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#14532d] via-[#248900] to-[#8bcf78]" aria-hidden="true"></div>
+        <div class="rounded-3xl border-2 border-[#123350] bg-white p-7 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.6)] sm:p-8 relative overflow-hidden">
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#123350] via-[#0b6fb8] to-[#7fb8e8]" aria-hidden="true"></div>
           <!-- Header Branding -->
           <div class="text-center mb-6">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#248900] to-[#14532d] text-white shadow-lg shadow-[#248900]/30 mb-3">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#0b6fb8] to-[#123350] text-white shadow-lg shadow-[#0b6fb8]/30 mb-3">
               <Library class="w-6 h-6" />
             </div>
             <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">
@@ -57,7 +57,7 @@
               type="button"
               @click="switchMode(false)"
               class="flex-1 py-2 text-xs font-bold rounded-xl transition cursor-pointer"
-              :class="!isRegister ? 'bg-white text-[#1c6d00] shadow-sm ring-1 ring-[#248900]/20' : 'text-slate-500 hover:text-slate-800'"
+              :class="!isRegister ? 'bg-white text-[#0a5a94] shadow-sm ring-1 ring-[#0b6fb8]/20' : 'text-slate-500 hover:text-slate-800'"
             >
               Masuk (Login)
             </button>
@@ -65,7 +65,7 @@
               type="button"
               @click="switchMode(true)"
               class="flex-1 py-2 text-xs font-bold rounded-xl transition cursor-pointer"
-              :class="isRegister ? 'bg-white text-[#1c6d00] shadow-sm ring-1 ring-[#248900]/20' : 'text-slate-500 hover:text-slate-800'"
+              :class="isRegister ? 'bg-white text-[#0a5a94] shadow-sm ring-1 ring-[#0b6fb8]/20' : 'text-slate-500 hover:text-slate-800'"
             >
               Daftar Akun
             </button>
@@ -88,7 +88,7 @@
                   :aria-invalid="!!loginErrors.email"
                   :aria-describedby="loginErrors.email ? 'login-email-err' : undefined"
                   class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-xl text-sm focus:bg-white outline-none transition"
-                  :class="loginErrors.email ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500 focus:ring-2 focus:ring-rose-200' : 'border-slate-200 focus:border-[#248900]/50 focus:ring-2 focus:ring-[#248900]/25'"
+                  :class="loginErrors.email ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500 focus:ring-2 focus:ring-rose-200' : 'border-slate-200 focus:border-[#0b6fb8]/50 focus:ring-2 focus:ring-[#0b6fb8]/25'"
                 />
               </div>
               <p v-if="loginErrors.email" id="login-email-err" class="mt-1 text-xs text-rose-600 font-medium">
@@ -111,7 +111,7 @@
                   :aria-invalid="!!loginErrors.password"
                   :aria-describedby="loginErrors.password ? 'login-password-err' : undefined"
                   class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border rounded-xl text-sm focus:bg-white outline-none transition"
-                  :class="loginErrors.password ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500 focus:ring-2 focus:ring-rose-200' : 'border-slate-200 focus:border-[#248900]/50 focus:ring-2 focus:ring-[#248900]/25'"
+                  :class="loginErrors.password ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500 focus:ring-2 focus:ring-rose-200' : 'border-slate-200 focus:border-[#0b6fb8]/50 focus:ring-2 focus:ring-[#0b6fb8]/25'"
                 />
                 <button
                   type="button"
@@ -132,7 +132,7 @@
             <button
               :disabled="loading"
               type="submit"
-              class="w-full py-3 bg-gradient-to-r from-[#248900] to-[#14532d] hover:brightness-[1.07] text-white font-bold rounded-2xl text-sm transition shadow-lg shadow-[#248900]/30 flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-70"
+              class="w-full py-3 bg-gradient-to-r from-[#0b6fb8] to-[#123350] hover:brightness-[1.07] text-white font-bold rounded-2xl text-sm transition shadow-lg shadow-[#0b6fb8]/30 flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-70"
             >
               <div
                 v-if="loading"
@@ -143,7 +143,7 @@
             </button>
 
             <div class="pt-1 text-[11px] leading-relaxed text-slate-500">
-              <router-link to="/reset-password" class="font-bold text-[#1c6d00] hover:underline">
+              <router-link to="/reset-password" class="font-bold text-[#0a5a94] hover:underline">
                 Lupa kata sandi?
               </router-link>
               Minta tautan reset via email, atau lapor ke pustakawan SDN 027.
@@ -167,7 +167,7 @@
                   :aria-invalid="!!regErrors.name"
                   :aria-describedby="regErrors.name ? 'reg-name-err' : undefined"
                   class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-xl text-sm focus:bg-white outline-none transition"
-                  :class="regErrors.name ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500 focus:ring-2 focus:ring-rose-200' : 'border-slate-200 focus:border-[#248900]/50 focus:ring-2 focus:ring-[#248900]/25'"
+                  :class="regErrors.name ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500 focus:ring-2 focus:ring-rose-200' : 'border-slate-200 focus:border-[#0b6fb8]/50 focus:ring-2 focus:ring-[#0b6fb8]/25'"
                 />
               </div>
               <p v-if="regErrors.name" id="reg-name-err" class="mt-1 text-xs text-rose-600 font-medium">
@@ -190,7 +190,7 @@
                   :aria-invalid="!!regErrors.email"
                   :aria-describedby="regErrors.email ? 'reg-email-err' : undefined"
                   class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-xl text-sm focus:bg-white outline-none transition"
-                  :class="regErrors.email ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500 focus:ring-2 focus:ring-rose-200' : 'border-slate-200 focus:border-[#248900]/50 focus:ring-2 focus:ring-[#248900]/25'"
+                  :class="regErrors.email ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500 focus:ring-2 focus:ring-rose-200' : 'border-slate-200 focus:border-[#0b6fb8]/50 focus:ring-2 focus:ring-[#0b6fb8]/25'"
                 />
               </div>
               <p v-if="regErrors.email" id="reg-email-err" class="mt-1 text-xs text-rose-600 font-medium">
@@ -216,7 +216,7 @@
                     :aria-invalid="!!regErrors.password"
                     :aria-describedby="regErrors.password ? 'reg-pass-err' : undefined"
                     class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-xl text-sm focus:bg-white outline-none transition"
-                    :class="regErrors.password ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500 focus:ring-2 focus:ring-rose-200' : 'border-slate-200 focus:border-[#248900]/50 focus:ring-2 focus:ring-[#248900]/25'"
+                    :class="regErrors.password ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500 focus:ring-2 focus:ring-rose-200' : 'border-slate-200 focus:border-[#0b6fb8]/50 focus:ring-2 focus:ring-[#0b6fb8]/25'"
                   />
                 </div>
                 <p v-if="regErrors.password" id="reg-pass-err" class="mt-1 text-xs text-rose-600 font-medium">
@@ -241,7 +241,7 @@
                     :aria-invalid="!!regErrors.password_confirmation"
                     :aria-describedby="regErrors.password_confirmation ? 'reg-pass2-err' : undefined"
                     class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-xl text-sm focus:bg-white outline-none transition"
-                    :class="regErrors.password_confirmation ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500 focus:ring-2 focus:ring-rose-200' : 'border-slate-200 focus:border-[#248900]/50 focus:ring-2 focus:ring-[#248900]/25'"
+                    :class="regErrors.password_confirmation ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500 focus:ring-2 focus:ring-rose-200' : 'border-slate-200 focus:border-[#0b6fb8]/50 focus:ring-2 focus:ring-[#0b6fb8]/25'"
                   />
                 </div>
                 <p v-if="regErrors.password_confirmation" id="reg-pass2-err" class="mt-1 text-xs text-rose-600 font-medium">
@@ -253,7 +253,7 @@
             <button
               :disabled="loading"
               type="submit"
-              class="w-full py-3 bg-gradient-to-r from-[#248900] to-[#14532d] hover:brightness-[1.07] text-white font-bold rounded-2xl text-sm transition shadow-lg shadow-[#248900]/30 flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-70"
+              class="w-full py-3 bg-gradient-to-r from-[#0b6fb8] to-[#123350] hover:brightness-[1.07] text-white font-bold rounded-2xl text-sm transition shadow-lg shadow-[#0b6fb8]/30 flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-70"
             >
               <div
                 v-if="loading"

@@ -1,6 +1,6 @@
 <template>
   <div
-    class="min-h-screen bg-[#f6f8f7] flex flex-col font-sans selection:bg-[#248900] selection:text-white text-slate-900"
+    class="min-h-screen bg-[#f5f7fa] flex flex-col font-sans selection:bg-[#0b6fb8] selection:text-white text-slate-900"
   >
     <Navbar />
     <main class="flex-1">
@@ -9,15 +9,15 @@
 
     <!-- Footer -->
     <footer
-      class="relative mt-16 overflow-hidden border-t border-white/10 bg-[#0c2412] text-emerald-50/80"
+      class="relative mt-16 overflow-hidden border-t border-white/10 bg-[#0b2236] text-white/80"
     >
       <div
         class="pointer-events-none absolute inset-0 opacity-40"
         aria-hidden="true"
         style="
           background-image:
-            radial-gradient(560px 180px at 15% 0%, rgba(46, 163, 0, 0.35), transparent 65%),
-            radial-gradient(520px 200px at 88% 100%, rgba(20, 83, 45, 0.6), transparent 60%);
+            radial-gradient(560px 180px at 15% 0%, rgba(26, 131, 204, 0.35), transparent 65%),
+            radial-gradient(520px 200px at 88% 100%, rgba(18, 51, 80, 0.6), transparent 60%);
         "
       ></div>
       <div
@@ -32,36 +32,36 @@
             />
             <div>
               <p class="text-base font-extrabold tracking-tight text-white">
-                Perpus<span class="text-[#8bcf78]">Ku</span>
+                Perpus<span class="text-[#7fb8e8]">Ku</span>
               </p>
-              <p class="text-[11px] font-medium text-emerald-100/70">
+              <p class="text-[11px] font-medium text-white/70">
                 SDN 027 Balikpapan Utara
               </p>
             </div>
           </div>
-          <p class="mt-3 max-w-sm text-xs leading-relaxed text-emerald-50/70">
+          <p class="mt-3 max-w-sm text-xs leading-relaxed text-white/70">
             Perpustakaan ebook digital sekolah. Cari koleksi, simpan ke Reading
             List, dan baca langsung dari peramban.
           </p>
         </div>
 
         <nav aria-label="Navigasi perpustakaan">
-          <p class="text-xs font-bold uppercase tracking-widest text-emerald-100/60">
+          <p class="text-xs font-bold uppercase tracking-widest text-white/60">
             Jelajahi
           </p>
           <ul class="mt-3 space-y-2 text-sm font-medium">
             <li>
-              <router-link to="/" class="text-emerald-50/85 transition hover:text-white">
+              <router-link to="/" class="text-white/85 transition hover:text-white">
                 Katalog Ebook
               </router-link>
             </li>
             <li>
-              <router-link to="/history" class="text-emerald-50/85 transition hover:text-white">
+              <router-link to="/history" class="text-white/85 transition hover:text-white">
                 Riwayat Bacaan
               </router-link>
             </li>
             <li>
-              <router-link to="/reading-list" class="text-emerald-50/85 transition hover:text-white">
+              <router-link to="/reading-list" class="text-white/85 transition hover:text-white">
                 Reading List
               </router-link>
             </li>
@@ -69,13 +69,13 @@
         </nav>
 
         <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-emerald-100/60">
+          <p class="text-xs font-bold uppercase tracking-widest text-white/60">
             Sekolah
           </p>
-          <ul class="mt-3 space-y-2 text-xs leading-relaxed text-emerald-50/75">
+          <ul class="mt-3 space-y-2 text-xs leading-relaxed text-white/75">
             <li>Perpustakaan Ebook Digital</li>
             <li>SDN 027 Balikpapan Utara</li>
-            <li class="pt-1 text-emerald-100/60">
+            <li class="pt-1 text-white/60">
               &copy; {{ new Date().getFullYear() }} PerpusKu. Seluruh koleksi
               untuk kegiatan belajar.
             </li>

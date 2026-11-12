@@ -1,12 +1,12 @@
-/* Overrides to unify indigo/violet accents into school green (#248900). UI only. */
+/* Overrides to unify indigo/violet accents into school green (#0b6fb8). UI only. */
 :root {
-  --primary-600: #248900;
-  --primary-700: #1c6d00;
-  --primary-800: #175c00;
-  --primary-500: #2ea300;
-  --primary-100: #e4f5d8;
-  --primary-50: #eef9e6;
-  --primary-300: #8bcf78;
+  --primary-600: #0b6fb8;
+  --primary-700: #0a5a94;
+  --primary-800: #0a4d80;
+  --primary-500: #1a83cc;
+  --primary-100: #dbe9f8;
+  --primary-50: #eaf3fb;
+  --primary-300: #7fb8e8;
 }
 
 /* Backgrounds and text */
@@ -44,10 +44,10 @@
   background-color: var(--primary-100) !important;
 }
 .border-indigo-100 {
-  border-color: #d7ecc8 !important;
+  border-color: #cfe3f5 !important;
 }
 .border-indigo-200 {
-  border-color: #bfe0ac !important;
+  border-color: #b6d5ee !important;
 }
 
 /* Gradient stops (Tailwind uses CSS vars for gradients) */
@@ -67,7 +67,7 @@
   --tw-gradient-to: var(--primary-700) !important;
 }
 .via-indigo-950 {
-  --tw-gradient-via: #0e2a05 !important;
+  --tw-gradient-via: #0a2033 !important;
 }
 .to-indigo-800 {
   --tw-gradient-to: var(--primary-800) !important;
@@ -85,8 +85,8 @@
 .shadow-indigo-600\/20,
 .shadow-indigo-600\/25 {
   box-shadow:
-    0 10px 15px -3px rgba(36, 137, 0, 0.22),
-    0 4px 6px -2px rgba(36, 137, 0, 0.06) !important;
+    0 10px 15px -3px rgba(11, 111, 184, 0.22),
+    0 4px 6px -2px rgba(11, 111, 184, 0.06) !important;
 }
 
 /* Utility hover/text combos used in components */
@@ -122,5 +122,5 @@
 
 /* Focus rings mapped to brand */
 .focus\:ring-indigo-500:focus {
-  --tw-ring-color: rgba(36, 137, 0, 0.35) !important;
+  --tw-ring-color: rgba(11, 111, 184, 0.35) !important;
 }

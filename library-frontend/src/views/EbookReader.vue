@@ -1,17 +1,17 @@
 <template>
   <div
     ref="readerContainer"
-    class="min-h-screen bg-[#0a150d] text-slate-100 flex flex-col select-none overflow-hidden"
+    class="min-h-screen bg-[#081a2a] text-slate-100 flex flex-col select-none overflow-hidden"
   >
     <!-- Top Bar Navigation & Controls -->
-    <header class="border-b border-white/10 bg-[#0c1f11]/92 px-4 py-3 z-30 shrink-0 backdrop-blur-md">
+    <header class="border-b border-white/10 bg-[#0d2439]/92 px-4 py-3 z-30 shrink-0 backdrop-blur-md">
       <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
         <!-- Left: Back Button & Book Info -->
         <div class="flex items-center gap-3 min-w-0">
           <button
             @click="goBack"
             title="Kembali ke Katalog"
-            class="p-2 rounded-xl border border-white/10 bg-white/10 hover:bg-[#248900] text-slate-200 hover:text-white transition cursor-pointer shrink-0"
+            class="p-2 rounded-xl border border-white/10 bg-white/10 hover:bg-[#0b6fb8] text-slate-200 hover:text-white transition cursor-pointer shrink-0"
           >
             <ArrowLeft class="w-5 h-5" />
           </button>
@@ -19,7 +19,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <span
-                class="px-2 py-0.5 rounded bg-[#248900] text-[10px] font-bold uppercase tracking-wider text-white shrink-0"
+                class="px-2 py-0.5 rounded bg-[#0b6fb8] text-[10px] font-bold uppercase tracking-wider text-white shrink-0"
               >
                 {{ format.toUpperCase() }}
               </span>
@@ -41,7 +41,7 @@
               @click="zoomOut"
               :disabled="zoomScale <= 0.6"
               title="Perkecil (Zoom Out)"
-              class="p-2 rounded-xl border border-white/10 bg-white/10 hover:bg-[#248900] text-slate-200 hover:text-white transition disabled:opacity-40 cursor-pointer"
+              class="p-2 rounded-xl border border-white/10 bg-white/10 hover:bg-[#0b6fb8] text-slate-200 hover:text-white transition disabled:opacity-40 cursor-pointer"
             >
               <ZoomOut class="w-4 h-4" />
             </button>
@@ -52,7 +52,7 @@
               @click="zoomIn"
               :disabled="zoomScale >= 2.5"
               title="Perbesar (Zoom In)"
-              class="p-2 rounded-xl border border-white/10 bg-white/10 hover:bg-[#248900] text-slate-200 hover:text-white transition disabled:opacity-40 cursor-pointer"
+              class="p-2 rounded-xl border border-white/10 bg-white/10 hover:bg-[#0b6fb8] text-slate-200 hover:text-white transition disabled:opacity-40 cursor-pointer"
             >
               <ZoomIn class="w-4 h-4" />
             </button>
@@ -70,7 +70,7 @@
             <button
               @click="decreaseFontSize"
               title="Perkecil Ukuran Teks"
-              class="p-2 rounded-xl border border-white/10 bg-white/10 hover:bg-[#248900] text-slate-200 hover:text-white transition cursor-pointer"
+              class="p-2 rounded-xl border border-white/10 bg-white/10 hover:bg-[#0b6fb8] text-slate-200 hover:text-white transition cursor-pointer"
             >
               <span class="text-xs font-bold">A-</span>
             </button>
@@ -80,7 +80,7 @@
             <button
               @click="increaseFontSize"
               title="Perbesar Ukuran Teks"
-              class="p-2 rounded-xl border border-white/10 bg-white/10 hover:bg-[#248900] text-slate-200 hover:text-white transition cursor-pointer"
+              class="p-2 rounded-xl border border-white/10 bg-white/10 hover:bg-[#0b6fb8] text-slate-200 hover:text-white transition cursor-pointer"
             >
               <span class="text-xs font-bold">A+</span>
             </button>
@@ -88,8 +88,8 @@
               v-if="toc.length > 0"
               @click="showToc = !showToc"
               title="Daftar Isi"
-              class="p-2 rounded-xl border border-white/10 bg-white/10 hover:bg-[#248900] text-slate-200 hover:text-white transition cursor-pointer relative"
-              :class="showToc ? '!bg-[#248900] !text-white' : ''"
+              class="p-2 rounded-xl border border-white/10 bg-white/10 hover:bg-[#0b6fb8] text-slate-200 hover:text-white transition cursor-pointer relative"
+              :class="showToc ? '!bg-[#0b6fb8] !text-white' : ''"
             >
               <List class="w-4 h-4" />
             </button>
@@ -99,7 +99,7 @@
           <button
             @click="toggleFullscreen"
             title="Layar Penuh (Fullscreen)"
-            class="p-2 rounded-xl border border-white/10 bg-white/10 hover:bg-[#248900] text-slate-200 hover:text-white transition cursor-pointer"
+            class="p-2 rounded-xl border border-white/10 bg-white/10 hover:bg-[#0b6fb8] text-slate-200 hover:text-white transition cursor-pointer"
           >
             <Minimize v-if="isFullscreen" class="w-4 h-4" />
             <Maximize v-else class="w-4 h-4" />
@@ -112,7 +112,7 @@
     <div class="flex-1 relative overflow-hidden flex flex-col justify-center items-center">
       <!-- Loading State -->
       <div v-if="loading" class="text-center space-y-4 p-8">
-        <div class="w-12 h-12 border-4 border-[#248900]/25 border-t-[#4fc42e] rounded-full animate-spin mx-auto"></div>
+        <div class="w-12 h-12 border-4 border-[#0b6fb8]/25 border-t-[#4a9fdd] rounded-full animate-spin mx-auto"></div>
         <p class="text-sm font-medium text-slate-300">{{ loadingMessage }}</p>
         <p class="text-xs text-slate-500">Mempersiapkan dokumen ebook secara aman...</p>
       </div>
@@ -127,7 +127,7 @@
         <div class="flex items-center justify-center gap-3 pt-2">
           <button
             @click="fetchBookAndLoad"
-            class="px-4 py-2 rounded-xl bg-[#248900] hover:bg-[#1c6d00] text-white text-xs font-semibold transition cursor-pointer"
+            class="px-4 py-2 rounded-xl bg-[#0b6fb8] hover:bg-[#0a5a94] text-white text-xs font-semibold transition cursor-pointer"
           >
             Coba Lagi
           </button>
@@ -164,7 +164,7 @@
         <!-- Left Navigation Arrow (EPUB) -->
         <button
           @click="prevEpubPage"
-          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 p-3 rounded-2xl border border-white/10 bg-black/55 hover:bg-[#248900] text-white shadow-xl backdrop-blur-md transition cursor-pointer opacity-80 hover:opacity-100 z-20"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 p-3 rounded-2xl border border-white/10 bg-black/55 hover:bg-[#0b6fb8] text-white shadow-xl backdrop-blur-md transition cursor-pointer opacity-80 hover:opacity-100 z-20"
           title="Halaman Sebelumnya"
         >
           <ChevronLeft class="w-5 h-5 sm:w-6 sm:h-6" />
@@ -173,7 +173,7 @@
         <!-- Right Navigation Arrow (EPUB) -->
         <button
           @click="nextEpubPage"
-          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-3 rounded-2xl border border-white/10 bg-black/55 hover:bg-[#248900] text-white shadow-xl backdrop-blur-md transition cursor-pointer opacity-80 hover:opacity-100 z-20"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-3 rounded-2xl border border-white/10 bg-black/55 hover:bg-[#0b6fb8] text-white shadow-xl backdrop-blur-md transition cursor-pointer opacity-80 hover:opacity-100 z-20"
           title="Halaman Selanjutnya"
         >
           <ChevronRight class="w-5 h-5 sm:w-6 sm:h-6" />
@@ -225,7 +225,7 @@
     <!-- Bottom Navigation Bar for PDF -->
     <footer
       v-if="format === 'pdf' && !loading && !error"
-      class="border-t border-white/10 bg-[#0c1f11]/92 px-4 py-2.5 z-30 shrink-0 backdrop-blur-md"
+      class="border-t border-white/10 bg-[#0d2439]/92 px-4 py-2.5 z-30 shrink-0 backdrop-blur-md"
     >
       <div class="max-w-md mx-auto flex items-center justify-between gap-3">
         <button

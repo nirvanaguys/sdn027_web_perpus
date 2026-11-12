@@ -1,9 +1,9 @@
 <template>
   <header
-    class="sticky top-0 z-40 overflow-x-clip border-b border-[#e2e8e0]/90 bg-white/90 shadow-[0_8px_30px_-18px_rgba(12,36,18,0.35)] backdrop-blur-xl transition-all"
+    class="sticky top-0 z-40 overflow-x-clip border-b border-[#e2e8f0]/90 bg-white/90 shadow-[0_8px_30px_-18px_rgba(11,34,54,0.35)] backdrop-blur-xl transition-all"
   >
     <!-- Tipis aksen hijau khas sekolah -->
-    <div class="h-1 w-full bg-gradient-to-r from-[#14532d] via-[#248900] to-[#8bcf78]" aria-hidden="true"></div>
+    <div class="h-1 w-full bg-gradient-to-r from-[#123350] via-[#0b6fb8] to-[#7fb8e8]" aria-hidden="true"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between gap-3 h-[4.5rem]">
         <!-- Brand Logo -->
@@ -20,7 +20,7 @@
             <span
               class="block truncate text-lg sm:text-xl font-extrabold leading-none tracking-tight text-slate-900"
             >
-              Perpus<span class="text-[#248900]">Ku</span>
+              Perpus<span class="text-[#0b6fb8]">Ku</span>
             </span>
             <span
               class="mt-1 hidden truncate text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400 sm:block"
@@ -33,14 +33,14 @@
         <!-- Desktop Navigation Links -->
         <nav
           aria-label="Navigasi utama"
-          class="hidden items-center gap-1 rounded-2xl border border-slate-200/70 bg-[#f1f5f0]/80 p-1.5 md:flex"
+          class="hidden items-center gap-1 rounded-2xl border border-slate-200/70 bg-[#f1f5f9]/80 p-1.5 md:flex"
         >
           <router-link
             to="/"
             class="flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-200"
             :class="
               $route.path === '/'
-                ? 'bg-white text-[#1c6d00] shadow-[0_8px_20px_-12px_rgba(36,137,0,0.55)] ring-1 ring-[#248900]/20'
+                ? 'bg-white text-[#0a5a94] shadow-[0_8px_20px_-12px_rgba(11,111,184,0.55)] ring-1 ring-[#0b6fb8]/20'
                 : 'text-slate-600 hover:bg-white/70 hover:text-slate-900'
             "
           >
@@ -54,7 +54,7 @@
             class="flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-200"
             :class="
               $route.path === '/history'
-                ? 'bg-white text-[#1c6d00] shadow-[0_8px_20px_-12px_rgba(36,137,0,0.55)] ring-1 ring-[#248900]/20'
+                ? 'bg-white text-[#0a5a94] shadow-[0_8px_20px_-12px_rgba(11,111,184,0.55)] ring-1 ring-[#0b6fb8]/20'
                 : 'text-slate-600 hover:bg-white/70 hover:text-slate-900'
             "
           >
@@ -68,7 +68,7 @@
             class="flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-200"
             :class="
               $route.path === '/reading-list'
-                ? 'bg-white text-[#1c6d00] shadow-[0_8px_20px_-12px_rgba(36,137,0,0.55)] ring-1 ring-[#248900]/20'
+                ? 'bg-white text-[#0a5a94] shadow-[0_8px_20px_-12px_rgba(11,111,184,0.55)] ring-1 ring-[#0b6fb8]/20'
                 : 'text-slate-600 hover:bg-white/70 hover:text-slate-900'
             "
           >
@@ -83,8 +83,8 @@
             class="flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-200"
             :class="
               $route.path === '/admin/books'
-                ? 'bg-[#248900] text-white shadow-[0_10px_24px_-12px_rgba(36,137,0,0.7)]'
-                : 'text-slate-600 hover:bg-white/70 hover:text-[#1c6d00]'
+                ? 'bg-[#0b6fb8] text-white shadow-[0_10px_24px_-12px_rgba(11,111,184,0.7)]'
+                : 'text-slate-600 hover:bg-white/70 hover:text-[#0a5a94]'
             "
           >
             
@@ -97,8 +97,8 @@
             class="flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-200"
             :class="
               $route.path === '/admin/users'
-                ? 'bg-[#248900] text-white shadow-[0_10px_24px_-12px_rgba(36,137,0,0.7)]'
-                : 'text-slate-600 hover:bg-white/70 hover:text-[#1c6d00]'
+                ? 'bg-[#0b6fb8] text-white shadow-[0_10px_24px_-12px_rgba(11,111,184,0.7)]'
+                : 'text-slate-600 hover:bg-white/70 hover:text-[#0a5a94]'
             "
           >
             
@@ -117,7 +117,7 @@
                 :class="
                   authStore.isAdmin()
                     ? 'bg-gradient-to-tr from-amber-500 to-orange-500'
-                    : 'bg-gradient-to-tr from-[#248900] to-[#14532d]'
+                    : 'bg-gradient-to-tr from-[#0b6fb8] to-[#123350]'
                 "
               >
                 {{ getUserInitials() }}
@@ -128,7 +128,7 @@
                 </div>
                 <div class="mt-1 flex items-center gap-1.5">
                   <span
-                    class="rounded-md bg-[#248900] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white"
+                    class="rounded-md bg-[#0b6fb8] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white"
                   >
                     {{ authStore.isAdmin() ? "Pustakawan" : "Anggota" }}
                   </span>
@@ -149,7 +149,7 @@
           <template v-else>
             <router-link
               to="/login"
-              class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#248900] to-[#14532d] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_14px_30px_-14px_rgba(36,137,0,0.65)] transition duration-200 hover:brightness-[1.06] cursor-pointer"
+              class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0b6fb8] to-[#123350] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_14px_30px_-14px_rgba(11,111,184,0.65)] transition duration-200 hover:brightness-[1.06] cursor-pointer"
             >
               
               <span>Masuk Akun</span>
@@ -191,7 +191,7 @@
           class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition"
           :class="
             $route.path === '/'
-              ? 'bg-[#eef9e6] text-[#1c6d00] ring-1 ring-[#248900]/20'
+              ? 'bg-[#eaf3fb] text-[#0a5a94] ring-1 ring-[#0b6fb8]/20'
               : 'text-slate-700 hover:bg-slate-50'
           "
         >
@@ -204,7 +204,7 @@
             @click="mobileMenuOpen = false"
             to="/history"
             class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition"
-            :class="$route.path === '/history' ? 'bg-[#eef9e6] text-[#1c6d00]' : 'text-slate-700 hover:bg-slate-50'"
+            :class="$route.path === '/history' ? 'bg-[#eaf3fb] text-[#0a5a94]' : 'text-slate-700 hover:bg-slate-50'"
           >
             
             <span>Riwayat</span>
@@ -213,7 +213,7 @@
             @click="mobileMenuOpen = false"
             to="/reading-list"
             class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition"
-            :class="$route.path === '/reading-list' ? 'bg-[#eef9e6] text-[#1c6d00]' : 'text-slate-700 hover:bg-slate-50'"
+            :class="$route.path === '/reading-list' ? 'bg-[#eaf3fb] text-[#0a5a94]' : 'text-slate-700 hover:bg-slate-50'"
           >
             
             <span>Reading List</span>
@@ -224,7 +224,7 @@
           v-if="authStore.isAdmin()"
           @click="mobileMenuOpen = false"
           to="/admin/books"
-          class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition bg-[#248900] text-white"
+          class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition bg-[#0b6fb8] text-white"
         >
           
           <span>Koleksi Buku</span>
@@ -237,7 +237,7 @@
           class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition"
           :class="
             $route.path === '/admin/users'
-              ? 'bg-[#248900] text-white'
+              ? 'bg-[#0b6fb8] text-white'
               : 'text-slate-700 hover:bg-slate-50'
           "
         >
@@ -257,7 +257,7 @@
                 </p>
               </div>
               <span
-                class="rounded-md bg-[#248900] px-2 py-0.5 text-xs font-semibold uppercase text-white"
+                class="rounded-md bg-[#0b6fb8] px-2 py-0.5 text-xs font-semibold uppercase text-white"
               >
                 {{ authStore.user?.role }}
               </span>
@@ -274,7 +274,7 @@
             <router-link
               @click="mobileMenuOpen = false"
               to="/login"
-              class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#248900] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1c6d00]"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0b6fb8] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0a5a94]"
             >
               
               <span>Masuk Akun</span>
