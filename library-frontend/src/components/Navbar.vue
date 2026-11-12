@@ -33,15 +33,15 @@
         <!-- Desktop Navigation Links -->
         <nav
           aria-label="Navigasi utama"
-          class="flex items-center gap-1 rounded-full bg-[#eef6fc] p-1"
+          class="flex items-center gap-1"
         >
           <router-link
             to="/"
             class="rounded-full px-4 py-2 text-sm font-semibold transition-colors"
             :class="
               $route.path === '/'
-                ? 'bg-white text-[#0c4a7a] shadow-sm'
-                : 'text-[#738495] hover:text-[#0c4a7a]'
+                ? 'text-[#0c4a7a] hover:bg-[#eef6fc]'
+                : 'text-[#738495] hover:bg-[#eef6fc] hover:text-[#0c4a7a]'
             "
           >
             
@@ -54,8 +54,8 @@
             class="rounded-full px-4 py-2 text-sm font-semibold transition-colors"
             :class="
               $route.path === '/history'
-                ? 'bg-white text-[#0c4a7a] shadow-sm'
-                : 'text-[#738495] hover:text-[#0c4a7a]'
+                ? 'text-[#0c4a7a] hover:bg-[#eef6fc]'
+                : 'text-[#738495] hover:bg-[#eef6fc] hover:text-[#0c4a7a]'
             "
           >
             
@@ -68,8 +68,8 @@
             class="rounded-full px-4 py-2 text-sm font-semibold transition-colors"
             :class="
               $route.path === '/reading-list'
-                ? 'bg-white text-[#0c4a7a] shadow-sm'
-                : 'text-[#738495] hover:text-[#0c4a7a]'
+                ? 'text-[#0c4a7a] hover:bg-[#eef6fc]'
+                : 'text-[#738495] hover:bg-[#eef6fc] hover:text-[#0c4a7a]'
             "
           >
             
@@ -83,8 +83,8 @@
             class="rounded-full px-4 py-2 text-sm font-semibold transition-colors"
             :class="
               $route.path === '/admin/books'
-                ? 'bg-white text-[#0c4a7a] shadow-sm'
-                : 'text-[#738495] hover:text-[#0c4a7a]'
+                ? 'text-[#0c4a7a] hover:bg-[#eef6fc]'
+                : 'text-[#738495] hover:bg-[#eef6fc] hover:text-[#0c4a7a]'
             "
           >
             
@@ -97,8 +97,8 @@
             class="rounded-full px-4 py-2 text-sm font-semibold transition-colors"
             :class="
               $route.path === '/admin/users'
-                ? 'bg-white text-[#0c4a7a] shadow-sm'
-                : 'text-[#738495] hover:text-[#0c4a7a]'
+                ? 'text-[#0c4a7a] hover:bg-[#eef6fc]'
+                : 'text-[#738495] hover:bg-[#eef6fc] hover:text-[#0c4a7a]'
             "
           >
             
