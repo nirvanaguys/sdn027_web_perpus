@@ -292,7 +292,7 @@ import { useRouter, useRoute } from "vue-router";
 import { authStore } from "../stores/auth";
 import { toastStore } from "../stores/toast";
 import api from "../services/api";
-import brandLogo from "../assets/logoperpus.svg";
+import brandLogo from "../assets/logoperpus.png";
 import { Menu, X } from 'lucide-vue-next';
 
 const router = useRouter();

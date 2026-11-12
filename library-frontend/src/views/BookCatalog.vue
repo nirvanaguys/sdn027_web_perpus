@@ -1,6 +1,6 @@
 <template>
   <div class="catalog-page">
-    <!-- Hero Section: foto sekolah sd027.jpg tetap sebagai background -->
+    <!-- Hero Section: foto sekolah sebagai background -->
     <section class="relative overflow-hidden text-white">
       <div class="absolute inset-0" aria-hidden="true">
         <img
@@ -8,7 +8,7 @@
           alt=""
           class="hero-bg-zoom h-full w-full object-cover"
         />
-        <div class="absolute inset-0 bg-[#0b2338]/78"></div>
+        <div class="absolute inset-0 bg-[#123350]/72"></div>
       </div>
 
       <div
@@ -572,7 +572,7 @@ import { useRouter } from "vue-router";
 import api, { assetUrl } from "../services/api";
 import { authStore } from "../stores/auth";
 import { toastStore } from "../stores/toast";
-import schoolImg from "../assets/library-frontend/sd027.jpg";
+import schoolImg from "../assets/library-frontend/sekolah-hero.jpg";
 import { AlertCircle, Bookmark, Search, X } from 'lucide-vue-next';
 import {
   useCatalog,

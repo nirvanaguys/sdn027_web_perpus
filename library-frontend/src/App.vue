@@ -92,5 +92,5 @@
 <script setup>
 import Navbar from "./components/Navbar.vue";
 import ToastContainer from "./components/ToastContainer.vue";
-import brandLogo from "./assets/logoperpus.svg";
+import brandLogo from "./assets/logoperpus.png";
 </script>
