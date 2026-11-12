@@ -5,28 +5,33 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between gap-3 h-16">
         <!-- Brand Logo -->
-        <router-link
-          to="/"
-          class="group flex min-w-0 shrink-0 items-center gap-2 rounded-full bg-[#eef6fc] py-1.5 pl-2 pr-4"
-          aria-label="PerpusKu - Beranda"
-        >
-          <img
-            :src="brandLogo"
-            alt="Logo Perpustakaan SDN 027"
-            class="h-7 w-auto shrink-0 object-contain sm:h-8"
-          />
+        <router-link to="/" class="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3 group" aria-label="PerpusKu - Beranda">
+          <span class="relative shrink-0">
+            <img
+              :src="brandLogo"
+              alt="Logo Perpustakaan SDN 027"
+              class="h-9 w-14 sm:h-11 sm:w-[4.25rem] shrink-0 rounded-xl bg-white object-contain p-1 ring-1 ring-slate-200/80 transition-transform duration-200 group-hover:scale-[1.04]"
+            />
+            <span class="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" aria-hidden="true"></span>
+          </span>
           <div class="min-w-0">
-            <span class="block truncate text-base font-bold leading-none text-[#0c4a7a]">
-              PerpusKu
+            <span
+              class="block truncate text-lg sm:text-xl font-extrabold leading-none tracking-tight text-slate-900"
+            >
+              Perpus<span class="text-[#0b6fb8]">Ku</span>
             </span>
-            <span class="mt-0.5 hidden truncate text-[10px] font-medium text-[#5b7c96] sm:block">
+            <span
+              class="mt-1 hidden truncate text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400 sm:block"
+            >
               SDN 027 Balikpapan Utara
             </span>
           </div>
         </router-link>
 
+        <!-- Grup kanan: menu + aksi akun (berdekatan) -->
+        <div class="hidden items-center gap-6 md:flex">
         <!-- Desktop Navigation Links -->
-        <nav aria-label="Navigasi utama" class="hidden items-center gap-7 md:flex">
+        <nav aria-label="Navigasi utama" class="flex items-center gap-6">
           <router-link
             to="/"
             class="text-sm font-medium transition-colors"
@@ -99,7 +104,7 @@
         </nav>
 
         <!-- Desktop User Actions -->
-        <div class="hidden md:flex items-center gap-3">
+        <div class="flex items-center gap-3">
           <template v-if="authStore.isAuthenticated()">
             <div
               class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white py-1.5 pl-2 pr-3 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.5)]"
@@ -148,6 +153,7 @@
           </template>
         </div>
 
+        </div>
         <!-- Mobile Menu Toggle Button -->
         <div class="flex shrink-0 md:hidden">
           <button
