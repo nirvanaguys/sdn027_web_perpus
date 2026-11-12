@@ -29,15 +29,18 @@
         </router-link>
 
         <!-- Grup kanan: menu + aksi akun (berdekatan) -->
-        <div class="hidden items-center gap-6 md:flex">
+        <div class="hidden items-center gap-4 md:flex">
         <!-- Desktop Navigation Links -->
-        <nav aria-label="Navigasi utama" class="flex items-center gap-6">
+        <nav
+          aria-label="Navigasi utama"
+          class="flex items-center gap-1 rounded-full bg-[#eef6fc] p-1"
+        >
           <router-link
             to="/"
-            class="text-sm font-medium transition-colors"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition-colors"
             :class="
               $route.path === '/'
-                ? 'font-semibold text-[#0c4a7a]'
+                ? 'bg-white text-[#0c4a7a] shadow-sm'
                 : 'text-[#738495] hover:text-[#0c4a7a]'
             "
           >
@@ -48,10 +51,10 @@
           <router-link
             v-if="authStore.isAuthenticated()"
             to="/history"
-            class="text-sm font-medium transition-colors"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition-colors"
             :class="
               $route.path === '/history'
-                ? 'font-semibold text-[#0c4a7a]'
+                ? 'bg-white text-[#0c4a7a] shadow-sm'
                 : 'text-[#738495] hover:text-[#0c4a7a]'
             "
           >
@@ -62,10 +65,10 @@
           <router-link
             v-if="authStore.isAuthenticated()"
             to="/reading-list"
-            class="text-sm font-medium transition-colors"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition-colors"
             :class="
               $route.path === '/reading-list'
-                ? 'font-semibold text-[#0c4a7a]'
+                ? 'bg-white text-[#0c4a7a] shadow-sm'
                 : 'text-[#738495] hover:text-[#0c4a7a]'
             "
           >
@@ -77,10 +80,10 @@
           <router-link
             v-if="authStore.isAdmin()"
             to="/admin/books"
-            class="text-sm font-medium transition-colors"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition-colors"
             :class="
               $route.path === '/admin/books'
-                ? 'font-semibold text-[#0c4a7a]'
+                ? 'bg-white text-[#0c4a7a] shadow-sm'
                 : 'text-[#738495] hover:text-[#0c4a7a]'
             "
           >
@@ -91,10 +94,10 @@
           <router-link
             v-if="authStore.isAdmin()"
             to="/admin/users"
-            class="text-sm font-medium transition-colors"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition-colors"
             :class="
               $route.path === '/admin/users'
-                ? 'font-semibold text-[#0c4a7a]'
+                ? 'bg-white text-[#0c4a7a] shadow-sm'
                 : 'text-[#738495] hover:text-[#0c4a7a]'
             "
           >
