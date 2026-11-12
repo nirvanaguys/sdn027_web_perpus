@@ -1,14 +1,9 @@
 <template>
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <header
-      class="anim-fade-up rounded-3xl border border-[#0b6fb8]/15 bg-gradient-to-br from-white via-[#f4f9fe] to-[#e6f0fa] p-6 sm:p-8 shadow-[0_24px_55px_-35px_rgba(18,51,80,0.55)]"
-    >
+    <header class="anim-fade-up rounded-3xl border border-white bg-white p-6 sm:p-7">
       <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p class="inline-flex items-center gap-1.5 rounded-full bg-[#0b6fb8] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white">
-            PerpusKu
-          </p>
-          <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">
+          <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">
             {{ isHistory ? "Riwayat bacaan" : "Reading List" }}
           </h1>
           <p class="mt-2 max-w-xl text-sm text-slate-600">
@@ -19,41 +14,38 @@
             }}
           </p>
         </div>
-        <nav
-          class="flex gap-1 rounded-2xl border border-slate-200/80 bg-white p-1.5 text-sm font-semibold shadow-sm"
-          aria-label="Perpustakaan saya"
-        >
+        <nav class="flex items-center gap-1 text-sm font-semibold" aria-label="Perpustakaan saya">
           <router-link
             to="/history"
-            class="rounded-xl px-4 py-2 transition"
+            class="rounded-full px-4 py-2 transition-colors"
             :class="
               isHistory
-                ? 'bg-[#0f2b47] text-white shadow'
-                : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
+                ? 'text-[#0c4a7a] hover:bg-[#eef6fc]'
+                : 'text-[#738495] hover:bg-[#eef6fc] hover:text-[#0c4a7a]'
             "
             >Riwayat</router-link
           >
           <router-link
             to="/reading-list"
-            class="rounded-xl px-4 py-2 transition"
+            class="rounded-full px-4 py-2 transition-colors"
             :class="
               !isHistory
-                ? 'bg-[#0f2b47] text-white shadow'
-                : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
+                ? 'text-[#0c4a7a] hover:bg-[#eef6fc]'
+                : 'text-[#738495] hover:bg-[#eef6fc] hover:text-[#0c4a7a]'
             "
             >Reading List</router-link
           >
         </nav>
       </div>
-      <div class="mt-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 ring-1 ring-slate-200">
+      <div class="mt-5 flex flex-wrap items-center gap-1 text-xs font-semibold">
+        <span class="rounded-full px-3 py-1.5 text-[#738495]">
           {{ pagination.total }} {{ isHistory ? 'riwayat bacaan' : 'ebook tersimpan' }}
         </span>
         <router-link
           to="/"
-          class="inline-flex items-center gap-1.5 rounded-full bg-[#0b6fb8] px-3 py-1.5 text-white transition hover:bg-[#0a5a94]"
+          class="rounded-full px-3 py-1.5 text-[#0c4a7a] transition-colors hover:bg-[#eef6fc]"
         >
-          Tambah dari katalog 
+          Tambah dari katalog
         </router-link>
       </div>
     </header>
@@ -68,11 +60,8 @@
         </div>
       </div>
     </div>
-    <div v-else-if="items.length === 0" class="anim-fade-up mx-auto mt-8 max-w-lg rounded-3xl border border-dashed border-slate-300 bg-white px-8 py-14 text-center shadow-sm">
-      <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#eaf3fb] text-[#0a5a94]">
-        
-      </span>
-      <h2 class="mt-4 text-lg font-bold text-slate-900">
+    <div v-else-if="items.length === 0" class="anim-fade-up mx-auto mt-8 max-w-lg rounded-3xl border border-dashed border-slate-300 bg-white px-8 py-14 text-center">
+      <h2 class="text-lg font-bold text-slate-900">
         {{
           isHistory ? "Belum ada riwayat bacaan" : "Reading List masih kosong"
         }}
@@ -82,7 +71,7 @@
       </p>
       <router-link
         to="/"
-        class="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0b6fb8] to-[#123350] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#0b6fb8]/25 transition hover:brightness-[1.07]"
+        class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#0b6fb8] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0a5a94]"
       >
         Jelajahi katalog 
       </router-link>
@@ -102,7 +91,7 @@
         />
         <div
           v-else
-          class="flex h-24 w-16 shrink-0 items-end rounded-xl bg-gradient-to-br from-[#123350] to-[#0f2b47] p-2 text-[11px] font-bold leading-tight text-white"
+          class="flex h-24 w-16 shrink-0 items-end rounded-xl bg-[#123350] p-2 text-[11px] font-bold leading-tight text-white"
         >
           <span class="line-clamp-4">{{ entry.book?.title }}</span>
         </div>
@@ -124,7 +113,7 @@
             <router-link
               v-if="entry.book"
               :to="`/read/${entry.book.id}`"
-              class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0b6fb8] to-[#123350] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#0b6fb8]/25 transition hover:brightness-[1.07]"
+              class="inline-flex items-center gap-1.5 rounded-xl bg-[#0b6fb8] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#0a5a94]"
             >
               <BookOpen class="h-3.5 w-3.5" /> Baca
             </router-link>
@@ -142,30 +131,13 @@
         </div>
       </li>
     </ul>
-    <div
-      v-if="pagination.last_page > 1"
-      class="mt-6 flex items-center justify-between text-xs text-slate-500"
-    >
-      <span>Halaman {{ pagination.current_page }} dari {{ pagination.last_page }}</span>
-      <div class="flex gap-2">
-        <button
-          type="button"
-          @click="fetchItems(pagination.current_page - 1)"
-          :disabled="pagination.current_page <= 1"
-          class="rounded-xl border border-slate-200 px-3 py-2 font-semibold disabled:opacity-40"
-        >
-          Sebelumnya
-        </button>
-        <button
-          type="button"
-          @click="fetchItems(pagination.current_page + 1)"
-          :disabled="pagination.current_page >= pagination.last_page"
-          class="rounded-xl border border-slate-200 px-3 py-2 font-semibold disabled:opacity-40"
-        >
-          Berikutnya
-        </button>
-      </div>
-    </div>
+    <Pagination
+      :current="pagination.current_page"
+      :last="pagination.last_page"
+      :total="pagination.total"
+      :unit="isHistory ? 'riwayat' : 'ebook'"
+      @change="fetchItems"
+    />
   </section>
 </template>
 
@@ -175,6 +147,7 @@ import { useRoute } from "vue-router";
 import api, { assetUrl } from "../services/api";
 import { toastStore } from "../stores/toast";
 import { BookOpen } from 'lucide-vue-next';
+import Pagination from "../components/Pagination.vue";
 
 const route = useRoute();
 const items = ref([]);

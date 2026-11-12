@@ -5,12 +5,6 @@
       class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-8 gap-4"
     >
       <div>
-        <div
-          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0b6fb8] text-white text-xs font-semibold mb-2"
-        >
-          
-          <span>Panel pustakawan</span>
-        </div>
         <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">
           Manajemen Koleksi Ebook
         </h1>
@@ -22,9 +16,8 @@
 
       <button
         @click="openModal('add')"
-        class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#0b6fb8] to-[#123350] hover:brightness-[1.07] text-white text-sm font-semibold rounded-2xl shadow-[0_16px_35px_-16px_rgba(11,111,184,0.7)] transition duration-200 cursor-pointer self-start sm:self-auto"
+        class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0b6fb8] hover:bg-[#0a5a94] text-white text-sm font-semibold rounded-2xl transition-colors cursor-pointer self-start sm:self-auto"
       >
-        
         <span>Tambah Ebook Baru</span>
       </button>
     </div>
@@ -34,14 +27,7 @@
       <div
         class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-[0_18px_40px_-32px_rgba(15,23,42,0.5)]"
       >
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-400">Total Koleksi</span>
-          <div
-            class="w-9 h-9 rounded-xl bg-[#eaf3fb] text-[#0a5a94] flex items-center justify-center"
-          >
-            
-          </div>
-        </div>
+        <span class="text-xs font-medium text-slate-400">Total Koleksi</span>
         <div class="text-2xl font-extrabold text-slate-800 mt-2">
           {{ pagination.total }}
         </div>
@@ -51,14 +37,7 @@
       <div
         class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-[0_18px_40px_-32px_rgba(15,23,42,0.5)]"
       >
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-400">Format PDF</span>
-          <div
-            class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center"
-          >
-            
-          </div>
-        </div>
+        <span class="text-xs font-medium text-slate-400">Format PDF</span>
         <div class="text-2xl font-extrabold text-rose-600 mt-2">
           {{ counts.pdf }}
         </div>
@@ -68,14 +47,7 @@
       <div
         class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-[0_18px_40px_-32px_rgba(15,23,42,0.5)]"
       >
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-400">Format EPUB</span>
-          <div
-            class="w-9 h-9 rounded-xl bg-[#eaf3fb] text-[#0a5a94] flex items-center justify-center"
-          >
-            
-          </div>
-        </div>
+        <span class="text-xs font-medium text-slate-400">Format EPUB</span>
         <div class="text-2xl font-extrabold text-[#0a5a94] mt-2">
           {{ counts.epub }}
         </div>
@@ -85,16 +57,7 @@
       <div
         class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-[0_18px_40px_-32px_rgba(15,23,42,0.5)]"
       >
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-400"
-            >Berkas Terunggah</span
-          >
-          <div
-            class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"
-          >
-            
-          </div>
-        </div>
+        <span class="text-xs font-medium text-slate-400">Berkas Terunggah</span>
         <div class="text-2xl font-extrabold text-emerald-600 mt-2">
           {{ counts.ready }}
         </div>
@@ -182,7 +145,7 @@
                 />
                 <div
                   v-else
-                  class="flex h-16 w-12 items-end rounded-lg bg-gradient-to-br from-[#123350] to-[#0f2b47] p-1.5 text-[10px] font-bold leading-tight text-white"
+                  class="flex h-16 w-12 items-end rounded-lg bg-[#123350] p-1.5 text-[10px] font-bold leading-tight text-white"
                 >
                   <span class="line-clamp-4">{{ book.title }}</span>
                 </div>
@@ -195,19 +158,11 @@
                   Penulis: {{ book.author }}
                 </div>
               </td>
-              <td class="px-6 py-4">
-                <span
-                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#0b6fb8] text-white"
-                >
-                  {{ book.category || "Umum" }}
-                </span>
+              <td class="px-6 py-4 text-slate-900">
+                {{ book.category || "Umum" }}
               </td>
-              <td class="px-6 py-4">
-                <span
-                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#0b6fb8] text-white"
-                >
-                  {{ gradeLabel(book.grade_level) }}
-                </span>
+              <td class="px-6 py-4 text-slate-900">
+                {{ gradeLabel(book.grade_level) }}
               </td>
               <td class="px-6 py-4">
                 <div class="text-slate-700 font-medium">
@@ -217,12 +172,8 @@
                   {{ book.isbn }}
                 </div>
               </td>
-              <td class="px-6 py-4 text-center">
-                <span
-                  class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#0b6fb8] text-white"
-                >
-                  {{ (book.file_format || "PDF").toUpperCase() }}
-                </span>
+              <td class="px-6 py-4 text-center font-semibold text-slate-900">
+                {{ (book.file_format || "PDF").toUpperCase() }}
               </td>
               <td
                 class="px-6 py-4 text-center font-mono text-xs text-slate-500"
@@ -257,7 +208,7 @@
             </tr>
 
             <tr v-if="filteredTableBooks.length === 0">
-              <td colspan="7" class="px-6 py-12 text-center text-slate-400">
+              <td colspan="8" class="px-6 py-12 text-center text-slate-400">
                 <BookOpen class="w-8 h-8 mx-auto mb-2 opacity-50" />
                 <span>Tidak ada data ebook yang sesuai.</span>
               </td>
@@ -266,25 +217,15 @@
         </table>
       </div>
 
-      <!-- SD-08: Kontrol Navigasi Pagination Tabel Buku Admin -->
-      <div v-if="pagination.last_page > 1" class="p-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-        <span>Halaman {{ pagination.current_page }} dari {{ pagination.last_page }} ({{ pagination.total }} koleksi)</span>
-        <div class="flex gap-2">
-          <button
-            @click="fetchBooks(pagination.current_page - 1)"
-            :disabled="pagination.current_page <= 1"
-            class="px-3 py-1.5 rounded-lg border border-slate-200 font-semibold hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
-          >
-            Sebelumnya
-          </button>
-          <button
-            @click="fetchBooks(pagination.current_page + 1)"
-            :disabled="pagination.current_page >= pagination.last_page"
-            class="px-3 py-1.5 rounded-lg border border-slate-200 font-semibold hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
-          >
-            Berikutnya
-          </button>
-        </div>
+      <div class="p-4 border-t border-slate-100">
+        <Pagination
+          :current="pagination.current_page"
+          :last="pagination.last_page"
+          :total="pagination.total"
+          unit="koleksi"
+          class="!mt-0"
+          @change="fetchBooks"
+        />
       </div>
     </div>
 
@@ -530,7 +471,7 @@
               <button
                 type="submit"
                 :disabled="submitting"
-                class="px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-[#0b6fb8] to-[#123350] hover:brightness-[1.07] rounded-xl shadow-md shadow-[#0b6fb8]/25 transition flex items-center gap-2 cursor-pointer disabled:opacity-70"
+                class="px-5 py-2.5 text-sm font-semibold text-white bg-[#0b6fb8] hover:bg-[#0a5a94] rounded-xl transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-70"
               >
                 <div
                   v-if="submitting"
@@ -564,6 +505,7 @@ import { ref, computed, onMounted, onBeforeUnmount, nextTick } from "vue";
 import api, { assetUrl } from "../services/api";
 import { toastStore } from "../stores/toast";
 import ConfirmModal from "../components/ConfirmModal.vue";
+import Pagination from "../components/Pagination.vue";
 import {
   useCatalog,
   GRADES as gradeLevels,

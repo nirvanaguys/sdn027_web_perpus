@@ -3,10 +3,6 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-8 gap-4">
       <div>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0b6fb8] text-white text-xs font-semibold mb-2">
-          
-          <span>Panel pustakawan</span>
-        </div>
         <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">
           Pengelolaan Akun Anggota
         </h1>
@@ -27,45 +23,25 @@
     <!-- Quick Stats -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
       <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-[0_18px_40px_-32px_rgba(15,23,42,0.5)]">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-400">Total Akun</span>
-          <div class="w-9 h-9 rounded-xl bg-[#eaf3fb] text-[#0a5a94] flex items-center justify-center">
-            
-          </div>
-        </div>
+        <span class="text-xs font-medium text-slate-400">Total Akun</span>
         <div class="text-2xl font-extrabold text-slate-800 mt-2">{{ users.length }}</div>
         <div class="text-xs text-slate-400 mt-1">Terdaftar di sistem</div>
       </div>
 
       <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-[0_18px_40px_-32px_rgba(15,23,42,0.5)]">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-400">Anggota Aktif</span>
-          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-            
-          </div>
-        </div>
+        <span class="text-xs font-medium text-slate-400">Anggota Aktif</span>
         <div class="text-2xl font-extrabold text-emerald-600 mt-2">{{ activeCount }}</div>
         <div class="text-xs text-slate-400 mt-1">Bisa login & membaca</div>
       </div>
 
       <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-[0_18px_40px_-32px_rgba(15,23,42,0.5)]">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-400">Dinonaktifkan</span>
-          <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-            
-          </div>
-        </div>
+        <span class="text-xs font-medium text-slate-400">Dinonaktifkan</span>
         <div class="text-2xl font-extrabold text-rose-600 mt-2">{{ inactiveCount }}</div>
         <div class="text-xs text-slate-400 mt-1">Ditolak saat login</div>
       </div>
 
       <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-[0_18px_40px_-32px_rgba(15,23,42,0.5)]">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium text-slate-400">Pustakawan</span>
-          <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-            
-          </div>
-        </div>
+        <span class="text-xs font-medium text-slate-400">Pustakawan</span>
         <div class="text-2xl font-extrabold text-amber-600 mt-2">{{ adminCount }}</div>
         <div class="text-xs text-slate-400 mt-1">Role admin</div>
       </div>
@@ -117,35 +93,17 @@
               class="hover:bg-slate-50/70 transition-colors"
             >
               <td class="px-6 py-4">
-                <div class="flex items-center gap-3">
-                  <div
-                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-bold uppercase text-white"
-                    :class="user.role === 'admin'
-                      ? 'bg-gradient-to-tr from-amber-500 to-orange-500'
-                      : 'bg-gradient-to-tr from-[#0b6fb8] to-[#123350]'"
-                  >
-                    {{ userInitials(user.name) }}
-                  </div>
-                  <div class="min-w-0">
-                    <div class="font-bold text-slate-900 leading-snug truncate">{{ user.name }}</div>
-                    <div class="text-xs text-slate-500 truncate">{{ user.email }}</div>
-                  </div>
-                </div>
+                <div class="font-bold text-slate-900 leading-snug truncate">{{ user.name }}</div>
+                <div class="text-xs text-slate-500 truncate">{{ user.email }}</div>
               </td>
-              <td class="px-6 py-4">
-                <span
-                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#0b6fb8] text-white"
-                >
-                  {{ user.role === 'admin' ? 'Pustakawan' : 'Anggota' }}
-                </span>
+              <td class="px-6 py-4 text-slate-900">
+                {{ user.role === 'admin' ? 'Pustakawan' : 'Anggota' }}
               </td>
-              <td class="px-6 py-4 text-center">
-                <span
-                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold text-white"
-                  :class="user.is_active ? 'bg-[#16a34a]' : 'bg-rose-600'"
-                >
-                  {{ user.is_active ? 'Aktif' : 'Nonaktif' }}
-                </span>
+              <td
+                class="px-6 py-4 text-center font-semibold"
+                :class="user.is_active ? 'text-[#16a34a]' : 'text-rose-600'"
+              >
+                {{ user.is_active ? 'Aktif' : 'Nonaktif' }}
               </td>
               <td class="px-6 py-4 text-slate-500 whitespace-nowrap">
                 {{ formatDate(user.created_at) }}
@@ -183,8 +141,7 @@
             </tr>
 
             <tr v-if="filteredUsers.length === 0">
-              <td colspan="6" class="px-6 py-12 text-center text-slate-400">
-                
+              <td colspan="5" class="px-6 py-12 text-center text-slate-400">
                 <span>Tidak ada akun yang sesuai.</span>
               </td>
             </tr>
@@ -192,24 +149,15 @@
         </table>
       </div>
 
-      <div v-if="pagination.last_page > 1" class="p-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-        <span>Halaman {{ pagination.current_page }} dari {{ pagination.last_page }} ({{ pagination.total }} akun)</span>
-        <div class="flex gap-2">
-          <button
-            @click="fetchUsers(pagination.current_page - 1)"
-            :disabled="pagination.current_page <= 1"
-            class="px-3 py-1.5 rounded-lg border border-slate-200 font-semibold hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
-          >
-            Sebelumnya
-          </button>
-          <button
-            @click="fetchUsers(pagination.current_page + 1)"
-            :disabled="pagination.current_page >= pagination.last_page"
-            class="px-3 py-1.5 rounded-lg border border-slate-200 font-semibold hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
-          >
-            Berikutnya
-          </button>
-        </div>
+      <div class="p-4 border-t border-slate-100">
+        <Pagination
+          :current="pagination.current_page"
+          :last="pagination.last_page"
+          :total="pagination.total"
+          unit="akun"
+          class="!mt-0"
+          @change="fetchUsers"
+        />
       </div>
     </div>
 
@@ -243,7 +191,7 @@
             </div>
             <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
               <button type="button" @click="editOpen = false" class="px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition cursor-pointer">Batal</button>
-              <button type="submit" :disabled="saving" class="px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-[#0b6fb8] to-[#123350] rounded-xl transition disabled:opacity-70 cursor-pointer">
+              <button type="submit" :disabled="saving" class="px-5 py-2.5 text-sm font-semibold text-white bg-[#0b6fb8] hover:bg-[#0a5a94] rounded-xl transition-colors disabled:opacity-70 cursor-pointer">
                 {{ saving ? 'Menyimpan...' : 'Simpan Perubahan' }}
               </button>
             </div>
@@ -334,6 +282,7 @@ import api from "../services/api";
 import { authStore } from "../stores/auth";
 import { toastStore } from "../stores/toast";
 import ConfirmModal from "../components/ConfirmModal.vue";
+import Pagination from "../components/Pagination.vue";
 import { useFocusTrap } from "../composables/useFocusTrap";
 import { Ban, CheckCircle, Edit3, KeyRound, Search } from 'lucide-vue-next';
 
@@ -401,10 +350,6 @@ const adminCount = computed(() => users.value.filter((u) => u.role === "admin").
 
 // Server-side filtering diutamakan (RD-06)
 const filteredUsers = computed(() => users.value);
-
-const userInitials = (name) => {
-  return (name || "U").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-};
 
 const formatDate = (iso) => {
   if (!iso) return "-";
