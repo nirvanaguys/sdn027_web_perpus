@@ -256,9 +256,13 @@
               <!-- Format Badge (PDF / EPUB / Katalog) -->
               <span
                 v-if="book.has_ebook && book.file_format"
-                class="inline-flex items-center gap-1.5 rounded-full bg-[#248900] px-2.5 py-1 text-[11px] font-semibold text-white"
+                class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold text-white"
+                :class="
+                  (book.file_format || '').toLowerCase() === 'pdf'
+                    ? 'bg-[#dc2626]'
+                    : 'bg-[#2563eb]'
+                "
               >
-                
                 <span>{{ (book.file_format || "").toUpperCase() }}</span>
               </span>
               <span
@@ -269,16 +273,15 @@
                 <span>Katalog</span>
               </span>
 
-              <!-- Digital Read Ready Badge (UI-03) -->
               <span
-                class="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-semibold text-white"
-                :class="book.has_ebook ? 'bg-[#248900]' : 'bg-rose-600'"
+                v-if="!book.has_ebook"
+                class="inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-1 text-[11px] font-semibold text-white"
               >
-                <span>{{ book.has_ebook ? "Siap Baca" : "Belum Tersedia" }}</span>
+                <span>Belum Tersedia</span>
               </span>
             </div>
 
-            <!-- ISBN + size -->
+            <!-- ISBN -->
             <div
               class="absolute inset-x-0 bottom-0 flex items-center justify-between p-3"
             >
@@ -286,12 +289,6 @@
                 class="rounded-md bg-black/50 px-2 py-1 font-mono text-[11px] text-white/90"
               >
                 ISBN: {{ book.isbn }}
-              </span>
-              <span
-                v-if="book.file_size_formatted"
-                class="rounded-md bg-black/50 px-2 py-1 text-[11px] text-white/90"
-              >
-                {{ book.file_size_formatted }}
               </span>
             </div>
           </div>
