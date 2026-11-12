@@ -7,6 +7,12 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Frontend dilayani dari domain utama, sedangkan API hanya mengizinkan
+  # origin subdomain. Dua aturan ini meneruskan permintaan ke backend dari
+  # sisi server, jadi browser tidak pernah kena CORS.
+  RewriteRule ^api/(.*)$ https://api-perpusdigital.sdn027balikpapanutara.com/api/$1 [P,L]
+  RewriteRule ^covers/(.*)$ https://api-perpusdigital.sdn027balikpapanutara.com/covers/$1 [P,L]
+
   # Semua rute ditangani Vue Router: kalau file/folder tidak ada,
   # arahkan ke index.html agar refresh di /read/1 atau /history tidak 404.
   RewriteCond %{REQUEST_FILENAME} !-f

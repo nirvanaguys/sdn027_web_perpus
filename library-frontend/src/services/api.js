@@ -43,6 +43,7 @@ export const assetUrl = (path) => {
   if (!path) return null;
   if (/^https?:\/\//i.test(path)) return path;
 
-  const apiOrigin = new URL(api.defaults.baseURL).origin;
+  const base = api.defaults.baseURL;
+  const apiOrigin = /^https?:/i.test(base) ? new URL(base).origin : window.location.origin;
   return new URL(path, apiOrigin).toString();
 };
