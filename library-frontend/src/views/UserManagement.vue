@@ -4,14 +4,14 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-8 gap-4">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold mb-2">
-          <ShieldCheck class="w-3.5 h-3.5" />
-          <span>Panel Kontrol Pustakawan</span>
+          
+          <span>Panel pustakawan</span>
         </div>
         <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">
           Pengelolaan Akun Anggota
         </h1>
         <p class="text-sm text-slate-500 mt-1">
-          Lihat, ubah, reset kata sandi, dan nonaktifkan akun — tanpa hapus data permanen.
+          Lihat, ubah, reset kata sandi, dan nonaktifkan akun tanpa menghapus data.
         </p>
       </div>
     </div>
@@ -20,7 +20,7 @@
     <div class="mb-6 rounded-2xl border border-amber-200/70 bg-amber-50 p-4 text-xs sm:text-sm text-amber-800 leading-relaxed">
       <strong>Alur lupa kata sandi:</strong> siswa/guru melapor ke pustakawan,
       lalu gunakan tombol <strong>Reset Sandi</strong> pada akun terkait.
-      Akun bermasalah cukup <strong>dinonaktifkan</strong> — riwayat baca dan data
+      Akun bermasalah cukup <strong>dinonaktifkan</strong>: riwayat baca dan data
       peminjaman tetap tersimpan dan bisa diaktifkan kembali kapan saja.
     </div>
 
@@ -30,7 +30,7 @@
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium text-slate-400">Total Akun</span>
           <div class="w-9 h-9 rounded-xl bg-[#eef9e6] text-[#1c6d00] flex items-center justify-center">
-            <Users class="w-5 h-5" />
+            
           </div>
         </div>
         <div class="text-2xl font-extrabold text-slate-800 mt-2">{{ users.length }}</div>
@@ -41,7 +41,7 @@
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium text-slate-400">Anggota Aktif</span>
           <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-            <CheckCircle class="w-5 h-5" />
+            
           </div>
         </div>
         <div class="text-2xl font-extrabold text-emerald-600 mt-2">{{ activeCount }}</div>
@@ -52,7 +52,7 @@
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium text-slate-400">Dinonaktifkan</span>
           <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-            <Ban class="w-5 h-5" />
+            
           </div>
         </div>
         <div class="text-2xl font-extrabold text-rose-600 mt-2">{{ inactiveCount }}</div>
@@ -63,7 +63,7 @@
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium text-slate-400">Pustakawan</span>
           <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-            <ShieldCheck class="w-5 h-5" />
+            
           </div>
         </div>
         <div class="text-2xl font-extrabold text-amber-600 mt-2">{{ adminCount }}</div>
@@ -189,7 +189,7 @@
 
             <tr v-if="filteredUsers.length === 0">
               <td colspan="6" class="px-6 py-12 text-center text-slate-400">
-                <Users class="w-8 h-8 mx-auto mb-2 opacity-50" />
+                
                 <span>Tidak ada akun yang sesuai.</span>
               </td>
             </tr>
@@ -281,8 +281,6 @@
                   @click="showResetPass = !showResetPass"
                   class="text-[11px] font-semibold text-[#1c6d00] hover:underline flex items-center gap-1 cursor-pointer"
                 >
-                  <EyeOff v-if="showResetPass" class="w-3.5 h-3.5" />
-                  <Eye v-else class="w-3.5 h-3.5" />
                   <span>{{ showResetPass ? 'Sembunyikan' : 'Tampilkan' }}</span>
                 </button>
               </div>
@@ -342,17 +340,7 @@ import { authStore } from "../stores/auth";
 import { toastStore } from "../stores/toast";
 import ConfirmModal from "../components/ConfirmModal.vue";
 import { useFocusTrap } from "../composables/useFocusTrap";
-import {
-  ShieldCheck,
-  Users,
-  Search,
-  Edit3,
-  KeyRound,
-  Ban,
-  CheckCircle,
-  Eye,
-  EyeOff,
-} from "lucide-vue-next";
+import { Ban, CheckCircle, Edit3, KeyRound, Search } from 'lucide-vue-next';
 
 const users = ref([]);
 const tableSearch = ref("");

@@ -238,7 +238,7 @@
           :disabled="pdfCurrentPage <= 1 || isRendering"
           class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition disabled:opacity-40 flex items-center gap-1.5 cursor-pointer"
         >
-          <ChevronLeft class="w-4 h-4" />
+          
           <span>Sebelumnya</span>
         </button>
 
@@ -262,7 +262,7 @@
           class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition disabled:opacity-40 flex items-center gap-1.5 cursor-pointer"
         >
           <span>Berikutnya</span>
-          <ChevronRight class="w-4 h-4" />
+          
         </button>
       </div>
     </footer>
@@ -274,24 +274,12 @@ import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import api from '../services/api';
 import { toastStore } from '../stores/toast';
-import {
-  ArrowLeft,
-  ChevronLeft,
-  ChevronRight,
-  ZoomIn,
-  ZoomOut,
-  Maximize2,
-  Maximize,
-  Minimize,
-  List,
-  X,
-  AlertCircle
-} from 'lucide-vue-next';
 
 // Dynamic import or direct import for pdfjs and epub
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import ePub from 'epubjs';
+import { AlertCircle, ArrowLeft, ChevronLeft, ChevronRight, List, Maximize, Maximize2, Minimize, X, ZoomIn, ZoomOut } from 'lucide-vue-next';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
 

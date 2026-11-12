@@ -66,7 +66,6 @@
               <span
                 class="mr-1 hidden shrink-0 items-center gap-1.5 rounded-xl bg-[#0e2f14] px-3.5 py-2.5 text-xs font-bold text-white sm:inline-flex"
               >
-                <BookOpen class="w-4 h-4" />
                 {{ pagination.total }} Ebook
               </span>
             </div>
@@ -134,7 +133,7 @@
           <span
             class="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#eef9e6] text-[#1c6d00]"
           >
-            <Filter class="w-4 h-4 shrink-0" />
+            
           </span>
           <label class="sr-only" for="kategori">Filter kategori</label>
           <select
@@ -196,7 +195,7 @@
         <div
           class="w-16 h-16 rounded-2xl bg-[#eef9e6] text-[#1c6d00] flex items-center justify-center mx-auto mb-4"
         >
-          <BookOpen class="w-8 h-8 opacity-80" />
+          
         </div>
         <h3 class="text-lg font-bold text-slate-900">Ebook tidak ditemukan</h3>
         <p class="text-sm text-slate-500 mt-1 max-w-sm mx-auto">
@@ -208,7 +207,7 @@
           @click="resetFilters"
           class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-[#eef9e6] text-[#1c6d00] hover:bg-[#dcefd0] transition cursor-pointer"
         >
-          <RotateCcw class="w-4 h-4" />
+          
           <span>Reset Pencarian</span>
         </button>
       </div>
@@ -277,14 +276,14 @@
                     : 'bg-[#0e2f14]/85 text-emerald-50 ring-1 ring-white/25'
                 "
               >
-                <FileText class="w-3.5 h-3.5" />
+                
                 <span>{{ (book.file_format || "").toUpperCase() }}</span>
               </span>
               <span
                 v-else
                 class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider shadow backdrop-blur-md bg-slate-800/80 text-slate-200 ring-1 ring-white/20"
               >
-                <Library class="w-3.5 h-3.5" />
+                
                 <span>Katalog</span>
               </span>
 
@@ -293,14 +292,14 @@
                 v-if="book.has_ebook"
                 class="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 px-2 py-1 text-[11px] font-semibold text-white backdrop-blur-md"
               >
-                <CheckCircle2 class="w-3 h-3" />
+                
                 <span>Siap Baca</span>
               </span>
               <span
                 v-else
                 class="inline-flex items-center gap-1 rounded-full bg-amber-600/90 px-2 py-1 text-[11px] font-semibold text-white backdrop-blur-md"
               >
-                <AlertCircle class="w-3 h-3" />
+                
                 <span>Belum Tersedia</span>
               </span>
             </div>
@@ -347,7 +346,7 @@
 
             <div class="mt-3 space-y-1.5 text-xs text-slate-500">
               <div class="flex items-center gap-2">
-                <User class="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                
                 <span class="truncate"
                   >Penulis:
                   <strong class="text-slate-700 font-medium">{{
@@ -356,7 +355,7 @@
                 >
               </div>
               <div class="flex items-center gap-2">
-                <Bookmark class="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                
                 <span class="truncate">Penerbit: {{ book.publisher }}</span>
               </div>
             </div>
@@ -367,7 +366,7 @@
                 @click="openDetail(book)"
                 class="flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200 cursor-pointer"
               >
-                <Eye class="w-3.5 h-3.5" />
+                
                 <span>Detail</span>
               </button>
 
@@ -402,7 +401,7 @@
                 @click="handleReadBook(book)"
                 class="flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#248900] to-[#14532d] px-3 py-2.5 text-xs font-semibold text-white shadow-[0_12px_25px_-12px_rgba(36,137,0,0.7)] transition hover:brightness-[1.07] cursor-pointer"
               >
-                <BookOpen class="w-3.5 h-3.5" />
+                
                 <span>Baca Ebook</span>
               </button>
               <button
@@ -438,7 +437,7 @@
             :disabled="pagination.current_page <= 1"
             class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer flex items-center gap-1.5"
           >
-            <ChevronLeft class="w-4 h-4" />
+            
             <span>Sebelumnya</span>
           </button>
           <button
@@ -447,7 +446,7 @@
             class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer flex items-center gap-1.5"
           >
             <span>Berikutnya</span>
-            <ChevronRight class="w-4 h-4" />
+            
           </button>
         </div>
       </div>
@@ -505,7 +504,7 @@
                 "
                 class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold uppercase bg-black/30 mb-3"
               >
-                <FileText class="w-3.5 h-3.5" />
+                
                 <span
                   >Format:
                   {{ selectedDetailBook.file_format.toUpperCase() }}</span
@@ -515,7 +514,7 @@
                 v-else
                 class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold uppercase bg-black/30 mb-3"
               >
-                <Library class="w-3.5 h-3.5" />
+                
                 <span>Format: Belum Ada Berkas</span>
               </span>
               <h2 id="detail-book-title" class="text-xl font-bold leading-snug">
@@ -600,7 +599,6 @@
                 @click="handleReadBook(selectedDetailBook)"
                 class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#248900] to-[#14532d] hover:brightness-[1.07] transition flex items-center gap-2 cursor-pointer shadow-md shadow-[#248900]/25"
               >
-                <BookOpen class="w-4 h-4" />
                 <span>Baca Ebook Sekarang</span>
               </button>
               <button
@@ -625,23 +623,8 @@ import { useRouter } from "vue-router";
 import api, { assetUrl } from "../services/api";
 import { authStore } from "../stores/auth";
 import { toastStore } from "../stores/toast";
-import {
-  Search,
-  X,
-  BookOpen,
-  User,
-  Bookmark,
-  Filter,
-  Eye,
-  Library,
-  RotateCcw,
-  FileText,
-  CheckCircle2,
-  AlertCircle,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-vue-next";
 import schoolImg from "../assets/library-frontend/sd027.jpg";
+import { AlertCircle, Bookmark, Search, X } from 'lucide-vue-next';
 import {
   useCatalog,
   GRADES as gradeLevels,

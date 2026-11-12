@@ -25,11 +25,11 @@
       >
         <div>
           <div class="flex items-center gap-2.5">
-            <span
-              class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-[#248900] to-[#14532d] text-white shadow-lg shadow-black/20"
-            >
-              <BookOpen class="h-5 w-5" />
-            </span>
+            <img
+              :src="brandLogo"
+              alt="Logo Perpustakaan SDN 027"
+              class="h-9 w-9 shrink-0 rounded-xl bg-white object-contain p-1 ring-1 ring-white/25"
+            />
             <div>
               <p class="text-base font-extrabold tracking-tight text-white">
                 Perpus<span class="text-[#8bcf78]">Ku</span>
@@ -90,7 +90,7 @@
 </template>
 
 <script setup>
-import { BookOpen } from "lucide-vue-next";
 import Navbar from "./components/Navbar.vue";
 import ToastContainer from "./components/ToastContainer.vue";
+import brandLogo from "./assets/logoperpus.svg";
 </script>

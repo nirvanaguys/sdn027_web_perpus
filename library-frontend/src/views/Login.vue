@@ -139,7 +139,7 @@
                 class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"
               ></div>
               <span>{{ loading ? 'Memverifikasi...' : 'Masuk Sekarang' }}</span>
-              <ArrowRight v-if="!loading" class="w-4 h-4" />
+              
             </button>
 
             <div class="pt-1 text-[11px] leading-relaxed text-slate-500">
@@ -280,16 +280,7 @@ import api from '../services/api';
 import { authStore } from '../stores/auth';
 import { toastStore } from '../stores/toast';
 import schoolImg from '../assets/library-frontend/sd027.jpg';
-import {
-  Library,
-  BookOpen,
-  User,
-  Mail,
-  Lock,
-  Eye,
-  EyeOff,
-  ArrowRight
-} from 'lucide-vue-next';
+import { Eye, EyeOff, Library, Lock, Mail, User } from 'lucide-vue-next';
 
 const router = useRouter();
 const route = useRoute();

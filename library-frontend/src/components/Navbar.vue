@@ -44,7 +44,7 @@
                 : 'text-slate-600 hover:bg-white/70 hover:text-slate-900'
             "
           >
-            <Library class="w-4 h-4" />
+            
             <span>Katalog Ebook</span>
           </router-link>
 
@@ -58,7 +58,7 @@
                 : 'text-slate-600 hover:bg-white/70 hover:text-slate-900'
             "
           >
-            <History class="w-4 h-4" />
+            
             <span>Riwayat</span>
           </router-link>
 
@@ -72,7 +72,7 @@
                 : 'text-slate-600 hover:bg-white/70 hover:text-slate-900'
             "
           >
-            <Bookmark class="w-4 h-4" />
+            
             <span>Reading List</span>
           </router-link>
 
@@ -87,7 +87,7 @@
                 : 'text-slate-600 hover:bg-white/70 hover:text-[#1c6d00]'
             "
           >
-            <ShieldCheck class="w-4 h-4" />
+            
             <span>Koleksi Buku</span>
           </router-link>
 
@@ -101,7 +101,7 @@
                 : 'text-slate-600 hover:bg-white/70 hover:text-[#1c6d00]'
             "
           >
-            <Users class="w-4 h-4" />
+            
             <span>Kelola Akun</span>
           </router-link>
         </nav>
@@ -144,9 +144,10 @@
             <button
               @click="handleLogout"
               title="Keluar dari akun"
+              aria-label="Keluar dari akun"
               class="rounded-xl border border-transparent p-2.5 text-slate-500 transition hover:border-rose-100 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
             >
-              <LogOut class="w-5 h-5" />
+              
             </button>
           </template>
 
@@ -155,7 +156,7 @@
               to="/login"
               class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#248900] to-[#14532d] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_14px_30px_-14px_rgba(36,137,0,0.65)] transition duration-200 hover:brightness-[1.06] cursor-pointer"
             >
-              <User class="w-4 h-4" />
+              
               <span>Masuk Akun</span>
             </router-link>
           </template>
@@ -199,7 +200,7 @@
               : 'text-slate-700 hover:bg-slate-50'
           "
         >
-          <Library class="w-5 h-5" />
+          
           <span>Katalog Ebook</span>
         </router-link>
 
@@ -210,7 +211,7 @@
             class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition"
             :class="$route.path === '/history' ? 'bg-[#eef9e6] text-[#1c6d00]' : 'text-slate-700 hover:bg-slate-50'"
           >
-            <History class="w-5 h-5" />
+            
             <span>Riwayat</span>
           </router-link>
           <router-link
@@ -219,7 +220,7 @@
             class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition"
             :class="$route.path === '/reading-list' ? 'bg-[#eef9e6] text-[#1c6d00]' : 'text-slate-700 hover:bg-slate-50'"
           >
-            <Bookmark class="w-5 h-5" />
+            
             <span>Reading List</span>
           </router-link>
         </template>
@@ -230,7 +231,7 @@
           to="/admin/books"
           class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition bg-[#248900] text-white"
         >
-          <ShieldCheck class="w-5 h-5" />
+          
           <span>Koleksi Buku</span>
         </router-link>
 
@@ -245,7 +246,7 @@
               : 'text-slate-700 hover:bg-slate-50'
           "
         >
-          <Users class="w-5 h-5" />
+          
           <span>Kelola Akun</span>
         </router-link>
 
@@ -270,7 +271,7 @@
               @click="handleLogout"
               class="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-600 transition hover:bg-rose-100 cursor-pointer"
             >
-              <LogOut class="w-4 h-4" />
+              
               <span>Keluar (Logout)</span>
             </button>
           </template>
@@ -280,7 +281,7 @@
               to="/login"
               class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#248900] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1c6d00]"
             >
-              <User class="w-4 h-4" />
+              
               <span>Masuk Akun</span>
             </router-link>
           </template>
@@ -297,17 +298,7 @@ import { authStore } from "../stores/auth";
 import { toastStore } from "../stores/toast";
 import api from "../services/api";
 import brandLogo from "../assets/logoperpus.svg";
-import {
-  Library,
-  ShieldCheck,
-  History,
-  Bookmark,
-  User,
-  Users,
-  LogOut,
-  Menu,
-  X,
-} from "lucide-vue-next";
+import { Menu, X } from 'lucide-vue-next';
 
 const router = useRouter();
 const route = useRoute();

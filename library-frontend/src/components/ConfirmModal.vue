@@ -67,7 +67,6 @@
 
 <script setup>
 import { onMounted, onBeforeUnmount, ref, toRef } from 'vue';
-import { AlertTriangle, HelpCircle } from 'lucide-vue-next';
 import { useFocusTrap } from '../composables/useFocusTrap';
 
 const props = defineProps({

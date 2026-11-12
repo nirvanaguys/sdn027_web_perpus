@@ -6,7 +6,7 @@
       <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p class="inline-flex items-center gap-1.5 rounded-full bg-[#0e2f14] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-emerald-50">
-            <Library class="h-3.5 w-3.5" /> PerpusKu
+            PerpusKu
           </p>
           <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">
             {{ isHistory ? "Riwayat bacaan" : "Reading List" }}
@@ -47,13 +47,13 @@
       </div>
       <div class="mt-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
         <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 ring-1 ring-slate-200">
-          <BookOpen class="h-3.5 w-3.5 text-[#1c6d00]" /> {{ pagination.total }} {{ isHistory ? 'riwayat bacaan' : 'ebook tersimpan' }}
+          {{ pagination.total }} {{ isHistory ? 'riwayat bacaan' : 'ebook tersimpan' }}
         </span>
         <router-link
           to="/"
           class="inline-flex items-center gap-1.5 rounded-full bg-[#248900] px-3 py-1.5 text-white transition hover:bg-[#1c6d00]"
         >
-          Tambah dari katalog <ArrowRight class="h-3.5 w-3.5" />
+          Tambah dari katalog 
         </router-link>
       </div>
     </header>
@@ -70,7 +70,7 @@
     </div>
     <div v-else-if="items.length === 0" class="anim-fade-up mx-auto mt-8 max-w-lg rounded-3xl border border-dashed border-slate-300 bg-white px-8 py-14 text-center shadow-sm">
       <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#eef9e6] text-[#1c6d00]">
-        <BookOpen class="h-8 w-8" />
+        
       </span>
       <h2 class="mt-4 text-lg font-bold text-slate-900">
         {{
@@ -84,7 +84,7 @@
         to="/"
         class="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#248900] to-[#14532d] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#248900]/25 transition hover:brightness-[1.07]"
       >
-        Jelajahi katalog <ArrowRight class="h-4 w-4" />
+        Jelajahi katalog 
       </router-link>
     </div>
     <ul v-else class="mt-6 grid gap-4 sm:grid-cols-2">
@@ -136,7 +136,7 @@
               aria-label="Hapus dari Reading List"
               title="Hapus dari Reading List"
             >
-              <BookmarkX class="h-4 w-4" /> Hapus
+               Hapus
             </button>
           </div>
         </div>
@@ -172,9 +172,9 @@
 <script setup>
 import { computed, onMounted, onBeforeUnmount, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-import { ArrowRight, BookOpen, BookmarkX, Library } from "lucide-vue-next";
 import api, { assetUrl } from "../services/api";
 import { toastStore } from "../stores/toast";
+import { BookOpen } from 'lucide-vue-next';
 
 const route = useRoute();
 const items = ref([]);

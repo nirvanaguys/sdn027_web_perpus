@@ -119,7 +119,7 @@ import { useRoute } from 'vue-router';
 import api from '../services/api';
 import { toastStore } from '../stores/toast';
 import schoolImg from '../assets/library-frontend/sd027.jpg';
-import { KeyRound, Mail, Lock } from 'lucide-vue-next';
+import { KeyRound, Lock, Mail } from 'lucide-vue-next';
 
 const route = useRoute();
 

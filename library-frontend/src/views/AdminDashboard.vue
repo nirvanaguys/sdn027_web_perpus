@@ -8,8 +8,8 @@
         <div
           class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold mb-2"
         >
-          <ShieldCheck class="w-3.5 h-3.5" />
-          <span>Panel Kontrol Pustakawan</span>
+          
+          <span>Panel pustakawan</span>
         </div>
         <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">
           Manajemen Koleksi Ebook
@@ -24,7 +24,7 @@
         @click="openModal('add')"
         class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#248900] to-[#14532d] hover:brightness-[1.07] text-white text-sm font-semibold rounded-2xl shadow-[0_16px_35px_-16px_rgba(36,137,0,0.7)] transition duration-200 cursor-pointer self-start sm:self-auto"
       >
-        <Plus class="w-5 h-5" />
+        
         <span>Tambah Ebook Baru</span>
       </button>
     </div>
@@ -39,7 +39,7 @@
           <div
             class="w-9 h-9 rounded-xl bg-[#eef9e6] text-[#1c6d00] flex items-center justify-center"
           >
-            <BookOpen class="w-5 h-5" />
+            
           </div>
         </div>
         <div class="text-2xl font-extrabold text-slate-800 mt-2">
@@ -56,7 +56,7 @@
           <div
             class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center"
           >
-            <FileText class="w-5 h-5" />
+            
           </div>
         </div>
         <div class="text-2xl font-extrabold text-rose-600 mt-2">
@@ -73,7 +73,7 @@
           <div
             class="w-9 h-9 rounded-xl bg-[#eef9e6] text-[#1c6d00] flex items-center justify-center"
           >
-            <Bookmark class="w-5 h-5" />
+            
           </div>
         </div>
         <div class="text-2xl font-extrabold text-[#1c6d00] mt-2">
@@ -92,7 +92,7 @@
           <div
             class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"
           >
-            <CheckCircle class="w-5 h-5" />
+            
           </div>
         </div>
         <div class="text-2xl font-extrabold text-emerald-600 mt-2">
@@ -575,18 +575,7 @@ import {
   gradeLabel,
 } from "../composables/useCatalog";
 import { useFocusTrap } from "../composables/useFocusTrap";
-import {
-  ShieldCheck,
-  Plus,
-  BookOpen,
-  CheckCircle,
-  Search,
-  Edit3,
-  Trash2,
-  X,
-  FileText,
-  Bookmark,
-} from "lucide-vue-next";
+import { BookOpen, CheckCircle, Edit3, FileText, Search, Trash2, X } from 'lucide-vue-next';
 
 // Halaman buku, ringkasan katalog dan daftar kategori disediakan module katalog.
 const { books, pagination, counts, load } = useCatalog(15);
