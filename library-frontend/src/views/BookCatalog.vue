@@ -104,7 +104,7 @@
       >
         <!-- Format Filter Tabs -->
         <div
-          class="flex items-center gap-1 overflow-x-auto rounded-full bg-[#eef6fc] p-1"
+          class="flex items-center gap-1 overflow-x-auto"
           role="tablist"
           aria-label="Filter format ebook"
         >
@@ -115,8 +115,8 @@
             class="rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer"
             :class="
               selectedFormat === filter.value
-                ? 'bg-white text-[#0c4a7a] shadow-sm'
-                : 'text-[#738495] hover:text-[#0c4a7a]'
+                ? 'text-[#0c4a7a] hover:bg-[#eef6fc]'
+                : 'text-[#738495] hover:bg-[#eef6fc] hover:text-[#0c4a7a]'
             "
           >
             {{ filter.label }}
