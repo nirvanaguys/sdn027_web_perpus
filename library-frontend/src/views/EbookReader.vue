@@ -19,12 +19,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <span
-                class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider shrink-0"
-                :class="
-                  format === 'pdf'
-                    ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
-                    : 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30'
-                "
+                class="px-2 py-0.5 rounded bg-[#248900] text-[10px] font-bold uppercase tracking-wider text-white shrink-0"
               >
                 {{ format.toUpperCase() }}
               </span>

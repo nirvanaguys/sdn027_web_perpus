@@ -3,7 +3,7 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-8 gap-4">
       <div>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold mb-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#248900] text-white text-xs font-semibold mb-2">
           
           <span>Panel pustakawan</span>
         </div>
@@ -134,20 +134,14 @@
               </td>
               <td class="px-6 py-4">
                 <span
-                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold"
-                  :class="user.role === 'admin'
-                    ? 'bg-amber-100 text-amber-800'
-                    : 'bg-[#eef9e6] text-[#1c6d00]'"
+                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#248900] text-white"
                 >
                   {{ user.role === 'admin' ? 'Pustakawan' : 'Anggota' }}
                 </span>
               </td>
               <td class="px-6 py-4 text-center">
                 <span
-                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold"
-                  :class="user.is_active
-                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80'
-                    : 'bg-rose-50 text-rose-700 border border-rose-200/80'"
+                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#248900] text-white"
                 >
                   {{ user.is_active ? 'Aktif' : 'Nonaktif' }}
                 </span>

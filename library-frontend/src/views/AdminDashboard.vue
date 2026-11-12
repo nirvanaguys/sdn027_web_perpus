@@ -6,7 +6,7 @@
     >
       <div>
         <div
-          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold mb-2"
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#248900] text-white text-xs font-semibold mb-2"
         >
           
           <span>Panel pustakawan</span>
@@ -197,14 +197,14 @@
               </td>
               <td class="px-6 py-4">
                 <span
-                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700"
+                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#248900] text-white"
                 >
                   {{ book.category || "Umum" }}
                 </span>
               </td>
               <td class="px-6 py-4">
                 <span
-                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#eef9e6] text-[#1c6d00]"
+                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#248900] text-white"
                 >
                   {{ gradeLabel(book.grade_level) }}
                 </span>
@@ -219,12 +219,7 @@
               </td>
               <td class="px-6 py-4 text-center">
                 <span
-                  class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider"
-                  :class="
-                    (book.file_format || '').toLowerCase() === 'pdf'
-                      ? 'bg-rose-50 text-rose-700 border border-rose-200/80'
-                      : 'bg-indigo-50 text-indigo-700 border border-indigo-200/80'
-                  "
+                  class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#248900] text-white"
                 >
                   {{ (book.file_format || "PDF").toUpperCase() }}
                 </span>

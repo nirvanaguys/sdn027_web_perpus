@@ -269,19 +269,14 @@
               <!-- Format Badge (PDF / EPUB / Katalog) -->
               <span
                 v-if="book.has_ebook && book.file_format"
-                class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider shadow backdrop-blur-md"
-                :class="
-                  (book.file_format || '').toLowerCase() === 'pdf'
-                    ? 'bg-rose-500/90 text-white'
-                    : 'bg-[#0e2f14]/85 text-emerald-50 ring-1 ring-white/25'
-                "
+                class="inline-flex items-center gap-1.5 rounded-full bg-[#248900] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white"
               >
                 
                 <span>{{ (book.file_format || "").toUpperCase() }}</span>
               </span>
               <span
                 v-else
-                class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider shadow backdrop-blur-md bg-slate-800/80 text-slate-200 ring-1 ring-white/20"
+                class="inline-flex items-center gap-1.5 rounded-full bg-[#248900] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white"
               >
                 
                 <span>Katalog</span>
@@ -289,18 +284,9 @@
 
               <!-- Digital Read Ready Badge (UI-03) -->
               <span
-                v-if="book.has_ebook"
-                class="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 px-2 py-1 text-[11px] font-semibold text-white backdrop-blur-md"
+                class="inline-flex items-center gap-1 rounded-full bg-[#248900] px-2 py-1 text-[11px] font-semibold text-white"
               >
-                
-                <span>Siap Baca</span>
-              </span>
-              <span
-                v-else
-                class="inline-flex items-center gap-1 rounded-full bg-amber-600/90 px-2 py-1 text-[11px] font-semibold text-white backdrop-blur-md"
-              >
-                
-                <span>Belum Tersedia</span>
+                <span>{{ book.has_ebook ? "Siap Baca" : "Belum Tersedia" }}</span>
               </span>
             </div>
 
@@ -326,12 +312,12 @@
           <div class="p-5 flex-1 flex flex-col">
             <div class="flex items-center gap-1.5 mb-2.5">
               <span
-                class="inline-flex items-center rounded-lg bg-[#eef9e6] px-2.5 py-1 text-[11px] font-bold text-[#1c6d00]"
+                class="inline-flex items-center rounded-lg bg-[#248900] px-2.5 py-1 text-[11px] font-bold text-white"
               >
                 {{ book.category || "Umum" }}
               </span>
               <span
-                class="inline-flex items-center rounded-lg bg-[#0e2f14] px-2.5 py-1 text-[11px] font-bold text-emerald-50"
+                class="inline-flex items-center rounded-lg bg-[#248900] px-2.5 py-1 text-[11px] font-bold text-white"
               >
                 {{ gradeLabel(book.grade_level) }}
               </span>

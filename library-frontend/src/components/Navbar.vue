@@ -128,12 +128,7 @@
                 </div>
                 <div class="mt-1 flex items-center gap-1.5">
                   <span
-                    class="rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider"
-                    :class="
-                      authStore.isAdmin()
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'bg-[#eef9e6] text-[#1c6d00]'
-                    "
+                    class="rounded-md bg-[#248900] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white"
                   >
                     {{ authStore.isAdmin() ? "Pustakawan" : "Anggota" }}
                   </span>
@@ -262,7 +257,7 @@
                 </p>
               </div>
               <span
-                class="rounded-md bg-[#eef9e6] px-2 py-0.5 text-xs font-semibold uppercase text-[#1c6d00]"
+                class="rounded-md bg-[#248900] px-2 py-0.5 text-xs font-semibold uppercase text-white"
               >
                 {{ authStore.user?.role }}
               </span>
