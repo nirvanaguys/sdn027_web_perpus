@@ -141,7 +141,8 @@
               </td>
               <td class="px-6 py-4 text-center">
                 <span
-                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#248900] text-white"
+                  class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold text-white"
+                  :class="user.is_active ? 'bg-[#248900]' : 'bg-rose-600'"
                 >
                   {{ user.is_active ? 'Aktif' : 'Nonaktif' }}
                 </span>

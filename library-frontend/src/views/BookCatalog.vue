@@ -284,7 +284,8 @@
 
               <!-- Digital Read Ready Badge (UI-03) -->
               <span
-                class="inline-flex items-center gap-1 rounded-full bg-[#248900] px-2 py-1 text-[11px] font-semibold text-white"
+                class="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-semibold text-white"
+                :class="book.has_ebook ? 'bg-[#248900]' : 'bg-rose-600'"
               >
                 <span>{{ book.has_ebook ? "Siap Baca" : "Belum Tersedia" }}</span>
               </span>
