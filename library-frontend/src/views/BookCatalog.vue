@@ -8,12 +8,7 @@
           alt=""
           class="hero-bg-zoom h-full w-full object-cover"
         />
-        <div
-          class="absolute inset-0 bg-gradient-to-r from-[#08170c]/92 via-[#0e2f14]/78 to-[#14532d]/55"
-        ></div>
-        <div
-          class="absolute inset-0 bg-gradient-to-t from-[#08170c]/70 via-transparent to-transparent"
-        ></div>
+        <div class="absolute inset-0 bg-[#08170c]/78"></div>
       </div>
 
       <div
@@ -22,7 +17,7 @@
         <div class="max-w-3xl space-y-4 sm:space-y-5">
           <!-- Headline -->
           <h1
-            class="anim-fade-up-1 text-3xl sm:text-4xl lg:text-[3.25rem] font-extrabold leading-[1.08] tracking-tight text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)]"
+            class="anim-fade-up-1 text-3xl sm:text-4xl lg:text-[3.25rem] font-extrabold leading-[1.08] tracking-tight text-white"
           >
             Perpustakaan Digital
             <span class="block">SDN 027 Balikpapan Utara</span>
@@ -72,7 +67,7 @@
             <div
               class="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-emerald-50/85"
             >
-              <span class="uppercase tracking-widest text-emerald-100/70"
+              <span class="text-emerald-100/70"
                 >Populer:</span
               >
               <button
@@ -81,7 +76,7 @@
                   searchQuery = '';
                   handleSearch();
                 "
-                class="rounded-full border border-white/25 bg-white/10 px-3 py-1 backdrop-blur transition hover:bg-white/20 cursor-pointer"
+                class="rounded-full border border-white/25 bg-white/10 px-3 py-1 transition hover:bg-white/20 cursor-pointer"
               >
                 Semua
               </button>
@@ -105,7 +100,7 @@
     >
       <!-- Filter Bar -->
       <div
-        class="rounded-2xl border border-slate-200/80 bg-white/95 p-3 sm:p-4 shadow-[0_20px_45px_-30px_rgba(12,36,18,0.4)] backdrop-blur flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
+        class="rounded-2xl border border-slate-200/80 bg-white p-3 sm:p-4 shadow-[0_20px_45px_-30px_rgba(12,36,18,0.4)] flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
       >
         <!-- Format Filter Tabs -->
         <div
@@ -240,7 +235,7 @@
               :class="getCardGradient(book.id)"
             >
               <span
-                class="text-[10px] font-semibold uppercase tracking-widest text-white/75"
+                class="text-[10px] font-semibold text-white/75"
                 >{{ book.category || "Koleksi ebook" }}</span
               >
               <div>
@@ -255,28 +250,20 @@
                 </p>
               </div>
             </div>
-            <!-- Soft overlay -->
-            <div
-              class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/45 to-transparent"
-            ></div>
-            <div
-              class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/45 to-transparent"
-            ></div>
-
             <div
               class="absolute inset-x-0 top-0 flex items-start justify-between p-3"
             >
               <!-- Format Badge (PDF / EPUB / Katalog) -->
               <span
                 v-if="book.has_ebook && book.file_format"
-                class="inline-flex items-center gap-1.5 rounded-full bg-[#248900] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white"
+                class="inline-flex items-center gap-1.5 rounded-full bg-[#248900] px-2.5 py-1 text-[11px] font-semibold text-white"
               >
                 
                 <span>{{ (book.file_format || "").toUpperCase() }}</span>
               </span>
               <span
                 v-else
-                class="inline-flex items-center gap-1.5 rounded-full bg-[#248900] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white"
+                class="inline-flex items-center gap-1.5 rounded-full bg-[#248900] px-2.5 py-1 text-[11px] font-semibold text-white"
               >
                 
                 <span>Katalog</span>
@@ -296,13 +283,13 @@
               class="absolute inset-x-0 bottom-0 flex items-center justify-between p-3"
             >
               <span
-                class="rounded-md bg-black/45 px-2 py-1 font-mono text-[11px] text-white/90 backdrop-blur"
+                class="rounded-md bg-black/50 px-2 py-1 font-mono text-[11px] text-white/90"
               >
                 ISBN: {{ book.isbn }}
               </span>
               <span
                 v-if="book.file_size_formatted"
-                class="rounded-md bg-black/45 px-2 py-1 text-[11px] text-white/90 backdrop-blur"
+                class="rounded-md bg-black/50 px-2 py-1 text-[11px] text-white/90"
               >
                 {{ book.file_size_formatted }}
               </span>
@@ -312,9 +299,7 @@
           <!-- Card Body -->
           <div class="p-5 flex-1 flex flex-col">
             <div class="flex items-center gap-1.5 mb-2.5">
-              <span
-                class="inline-flex items-center rounded-lg bg-[#248900] px-2.5 py-1 text-[11px] font-bold text-white"
-              >
+              <span class="text-[11px] font-medium text-slate-500">
                 {{ book.category || "Umum" }}
               </span>
               <span
@@ -386,7 +371,7 @@
               <button
                 v-if="book.has_ebook"
                 @click="handleReadBook(book)"
-                class="flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#248900] to-[#14532d] px-3 py-2.5 text-xs font-semibold text-white shadow-[0_12px_25px_-12px_rgba(36,137,0,0.7)] transition hover:brightness-[1.07] cursor-pointer"
+                class="flex items-center justify-center gap-1.5 rounded-xl bg-[#248900] px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1c6d00] cursor-pointer"
               >
                 
                 <span>Baca Ebook</span>
@@ -450,7 +435,7 @@
     >
       <div
         v-if="selectedDetailBook"
-        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60"
         @click.self="selectedDetailBook = null"
       >
         <div
@@ -489,7 +474,7 @@
                 v-if="
                   selectedDetailBook.has_ebook && selectedDetailBook.file_format
                 "
-                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold uppercase bg-black/30 mb-3"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-black/30 mb-3"
               >
                 
                 <span
@@ -499,7 +484,7 @@
               </span>
               <span
                 v-else
-                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold uppercase bg-black/30 mb-3"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-black/30 mb-3"
               >
                 
                 <span>Format: Belum Ada Berkas</span>
@@ -554,7 +539,7 @@
             <!-- Description -->
             <div v-if="selectedDetailBook.description" class="space-y-1">
               <span
-                class="text-xs font-semibold text-slate-500 uppercase tracking-wider"
+                class="text-xs font-semibold text-slate-500"
                 >Sinopsis / Deskripsi:</span
               >
               <p
@@ -584,7 +569,7 @@
                 v-if="selectedDetailBook.has_ebook"
                 type="button"
                 @click="handleReadBook(selectedDetailBook)"
-                class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#248900] to-[#14532d] hover:brightness-[1.07] transition flex items-center gap-2 cursor-pointer shadow-md shadow-[#248900]/25"
+                class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#248900] hover:bg-[#1c6d00] transition flex items-center gap-2 cursor-pointer"
               >
                 <span>Baca Ebook Sekarang</span>
               </button>
