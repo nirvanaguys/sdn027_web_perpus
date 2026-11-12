@@ -104,7 +104,7 @@
       >
         <!-- Format Filter Tabs -->
         <div
-          class="flex items-center gap-1.5 overflow-x-auto rounded-xl bg-slate-100/80 p-1.5"
+          class="flex items-center gap-1 overflow-x-auto rounded-full bg-[#eef6fc] p-1"
           role="tablist"
           aria-label="Filter format ebook"
         >
@@ -112,11 +112,11 @@
             v-for="filter in formatFilterOptions"
             :key="filter.value"
             @click="setFormat(filter.value)"
-            class="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+            class="rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer"
             :class="
               selectedFormat === filter.value
-                ? 'bg-white text-[#0a5a94] shadow-sm ring-1 ring-[#0b6fb8]/25'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
+                ? 'bg-white text-[#0c4a7a] shadow-sm'
+                : 'text-[#738495] hover:text-[#0c4a7a]'
             "
           >
             {{ filter.label }}
@@ -125,11 +125,6 @@
 
         <!-- Dropdown Filter: Category -->
         <div class="flex items-center gap-2">
-          <span
-            class="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#eaf3fb] text-[#0a5a94]"
-          >
-            
-          </span>
           <label class="sr-only" for="kategori">Filter kategori</label>
           <select
             id="kategori"
