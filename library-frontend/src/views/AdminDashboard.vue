@@ -641,6 +641,11 @@ const saveBook = async () => {
     formData.append("description", form.value.description);
   }
 
+  if (selectedFile.value && selectedFile.value.size > 50 * 1024 * 1024) {
+    submitting.value = false;
+    toastStore.error("Berkas melebihi 50 MB. Kompres atau pilih berkas lain.");
+    return;
+  }
   if (selectedFile.value) {
     formData.append("file", selectedFile.value);
   }
@@ -660,22 +665,43 @@ const saveBook = async () => {
   };
 
   try {
-    if (modalMode.value === "add") {
-      await api.post("/admin/books", formData, uploadConfig);
-      toastStore.success("Ebook baru berhasil ditambahkan!");
-    } else {
-      await api.post(`/admin/books/${selectedBookId.value}`, formData, uploadConfig);
-      toastStore.success("Data dan berkas ebook berhasil diperbarui!");
+    const res =
+      modalMode.value === "add"
+        ? await api.post("/admin/books", formData, uploadConfig)
+        : await api.post(`/admin/books/${selectedBookId.value}`, formData, uploadConfig);
+    toastStore.success(
+      modalMode.value === "add"
+        ? "Ebook baru berhasil ditambahkan!"
+        : "Data dan berkas ebook berhasil diperbarui!",
+    );
+    if (String(res.data?.data?.cover_image || "").endsWith(".svg")) {
+      toastStore.info(
+        "Sampul diambil dari gambar generatif karena halaman pertama berkas gagal diekstrak. Unggah sampul manual lewat Edit kalau ingin sampul asli.",
+      );
     }
     isModalOpen.value = false;
     fetchBooks(pagination.value.current_page);
   } catch (err) {
-    if (err.response?.data?.errors) {
-      formErrors.value = err.response.data.errors;
+    const status = err.response?.status;
+    const errors = err.response?.data?.errors || null;
+    if (errors) {
+      formErrors.value = errors;
     }
-    const msg =
-      err.response?.data?.message || "Terjadi kesalahan saat menyimpan data.";
-    toastStore.error(msg);
+    if (status === 413 || (errors && errors.title)) {
+      // PHP membuang seluruh isi POST saat melewati post_max_size, jadi semua
+      // kolom ikut dilaporkan "wajib diisi" walau sudah terisi.
+      toastStore.error(
+        "Server menolak ukuran unggahan ini (batas post_max_size/upload_max_filesize). Kecilkan berkas atau naikkan batas PHP di server.",
+      );
+    } else if (errors && errors.file) {
+      toastStore.error(
+        "Berkas gagal diunggah: kemungkinan melebihi batas server. Kecilkan berkas atau naikkan batas PHP, dan pastikan formatnya PDF/EPUB.",
+      );
+    } else {
+      toastStore.error(
+        err.response?.data?.message || "Terjadi kesalahan saat menyimpan data.",
+      );
+    }
   } finally {
     submitting.value = false;
   }

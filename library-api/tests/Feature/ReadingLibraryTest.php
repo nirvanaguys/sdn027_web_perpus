@@ -55,8 +55,10 @@ class ReadingLibraryTest extends TestCase
         $this->get("/api/books/{$book->id}/read")->assertOk();
         $this->assertSame(0, ReadingHistory::count());
 
+        // Pakai Bearer token asli, bukan actingAs: actingAs ikut mengubah guard
+        // default ke sanctum sehingga bug guard di route publik tidak terdeteksi.
         $user = User::factory()->create();
-        $this->actingAs($user, 'sanctum')
+        $this->withHeader('Authorization', 'Bearer '.$user->createToken('test')->plainTextToken)
             ->get("/api/books/{$book->id}/read")
             ->assertOk();
 

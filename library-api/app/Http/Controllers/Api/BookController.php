@@ -112,7 +112,9 @@ class BookController extends Controller
         }
 
         // Tamu boleh membaca; riwayat hanya dicatat bila login.
-        if ($user = $request->user()) {
+        // Route ini publik (tanpa auth:sanctum), jadi guard default 'web' tidak
+        // melihat Bearer token — resolusi token harus eksplisit lewat sanctum.
+        if ($user = ($request->user() ?? $request->user('sanctum'))) {
             ReadingHistory::updateOrCreate(
                 ['user_id' => $user->id, 'book_id' => $book->id],
                 ['last_read_at' => now()],
