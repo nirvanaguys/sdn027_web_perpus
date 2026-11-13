@@ -13,17 +13,19 @@ $query = http_build_query($_GET);
 $url = $upstream . $path . ($query === '' ? '' : '?' . $query);
 
 $method = $_SERVER['REQUEST_METHOD'];
-
-// multipart/form-data tidak bisa dibaca lewat php://input: PHP sudah
-// menghabiskan body-nya untuk mengisi $_POST/$_FILES. Sebelumnya semua
-// unggahan lewat proxy tiba di API dengan body kosong, sehingga API
-// melaporkan "semua kolom wajib diisi" walau form sudah lengkap.
 $isMultipart = stripos($_SERVER['CONTENT_TYPE'] ?? '', 'multipart/form-data') === 0;
+
+// Body mentah. Untuk multipart, sebagian SAPI sudah menghabiskannya demi
+// mengisi $_POST/$_FILES sehingga hasilnya string kosong — di situlah body
+// perlu dibangun ulang, kalau tidak API menerima body kosong dan melaporkan
+// "semua kolom wajib diisi" walau form sudah lengkap.
+$rawBody = ($method === 'GET' || $method === 'HEAD') ? '' : file_get_contents('php://input');
+$rebuildMultipart = $isMultipart && $rawBody === '' && (!empty($_POST) || !empty($_FILES));
 
 // Body yang melebihi post_max_size dibuang PHP sebelum skrip ini jalan,
 // sehingga $_POST dan $_FILES kosong. Beri pesan yang jelas, bukan
 // "semua kolom wajib diisi".
-if ($isMultipart && empty($_POST) && empty($_FILES) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+if ($isMultipart && $rawBody === '' && empty($_POST) && empty($_FILES) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
     http_response_code(413);
     header('Content-Type: application/json');
     echo json_encode([
@@ -39,7 +41,7 @@ foreach (getallheaders() as $name => $value) {
     if (in_array($lower, ['host', 'connection', 'content-length', 'accept-encoding'], true)) {
         continue;
     }
-    if ($isMultipart && $lower === 'content-type') {
+    if ($rebuildMultipart && $lower === 'content-type') {
         continue; // curl membuat ulang content-type beserta boundary-nya
     }
     $headers[] = $name . ': ' . $value;
@@ -55,7 +57,7 @@ curl_setopt_array($ch, [
     CURLOPT_HTTPHEADER     => $headers,
 ]);
 if ($method !== 'GET' && $method !== 'HEAD') {
-    if ($isMultipart) {
+    if ($rebuildMultipart) {
         $body = $_POST;
         foreach ($_FILES as $field => $file) {
             if (is_array($file['name'])) {
@@ -69,7 +71,7 @@ if ($method !== 'GET' && $method !== 'HEAD') {
         }
         curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
     } else {
-        curl_setopt($ch, CURLOPT_POSTFIELDS, file_get_contents('php://input'));
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $rawBody);
     }
 }
 
