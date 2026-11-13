@@ -160,7 +160,7 @@ const fetchItems = async (page = 1) => {
   try {
     const endpoint = isHistory.value ? "/reading-history" : "/reading-list";
     const response = await api.get(endpoint, {
-      params: { per_page: 12, page },
+      params: { per_page: 8, page },
     });
     items.value = response.data.data || [];
     pagination.value = {

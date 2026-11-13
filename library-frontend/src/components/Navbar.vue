@@ -110,28 +110,14 @@
         <div class="flex items-center gap-3">
           <template v-if="authStore.isAuthenticated()">
             <div
-              class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white py-1.5 pl-2 pr-3 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.5)]"
+              class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-3 py-2"
             >
-              <div
-                class="flex h-9 w-9 items-center justify-center rounded-xl text-xs font-bold uppercase text-white"
-                :class="
-                  authStore.isAdmin()
-                    ? 'bg-gradient-to-tr from-amber-500 to-orange-500'
-                    : 'bg-gradient-to-tr from-[#0b6fb8] to-[#123350]'
-                "
-              >
-                {{ getUserInitials() }}
-              </div>
               <div class="text-left">
-                <div class="max-w-[10rem] truncate text-xs font-bold leading-tight text-slate-800">
+                <div class="max-w-[10rem] truncate text-xs font-bold leading-tight text-slate-900">
                   {{ authStore.user?.name }}
                 </div>
-                <div class="mt-1 flex items-center gap-1.5">
-                  <span
-                    class="rounded-md bg-[#0b6fb8] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white"
-                  >
-                    {{ authStore.isAdmin() ? "Pustakawan" : "Anggota" }}
-                  </span>
+                <div class="mt-0.5 text-[11px] font-medium text-slate-500">
+                  {{ authStore.isAdmin() ? "Pustakawan" : "Anggota" }}
                 </div>
               </div>
             </div>
@@ -140,9 +126,9 @@
               @click="handleLogout"
               title="Keluar dari akun"
               aria-label="Keluar dari akun"
-              class="rounded-xl border border-transparent p-2.5 text-slate-500 transition hover:border-rose-100 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+              class="rounded-xl px-3 py-2 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-50 cursor-pointer"
             >
-              
+              Keluar
             </button>
           </template>
 
@@ -256,10 +242,8 @@
                   {{ authStore.user?.name }}
                 </p>
               </div>
-              <span
-                class="rounded-md bg-[#0b6fb8] px-2 py-0.5 text-xs font-semibold uppercase text-white"
-              >
-                {{ authStore.user?.role }}
+              <span class="text-xs font-medium text-slate-500">
+                {{ authStore.user?.role === 'admin' ? 'Pustakawan' : 'Anggota' }}
               </span>
             </div>
             <button
@@ -298,16 +282,6 @@ import { Menu, X } from 'lucide-vue-next';
 const router = useRouter();
 const route = useRoute();
 const mobileMenuOpen = ref(false);
-
-const getUserInitials = () => {
-  const name = authStore.user?.name || "User";
-  return name
-    .split(" ")
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-};
 
 watch(
   () => route.path,
