@@ -34,3 +34,7 @@ Thumbs.db
 
 # arsip build frontend
 library-frontend/dist.zip
+
+# artefak build & screenshot yang tidak perlu dilacak
+library-frontend/dist*/
+image.png
