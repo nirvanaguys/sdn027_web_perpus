@@ -126,8 +126,9 @@
               @click="handleLogout"
               title="Keluar dari akun"
               aria-label="Keluar dari akun"
-              class="rounded-xl px-3 py-2 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-50 cursor-pointer"
+              class="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-50 cursor-pointer"
             >
+              <LogOut :size="15" :stroke-width="2" aria-hidden="true" />
               Keluar
             </button>
           </template>
@@ -250,7 +251,7 @@
               @click="handleLogout"
               class="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-600 transition hover:bg-rose-100 cursor-pointer"
             >
-              
+              <LogOut :size="17" :stroke-width="2" aria-hidden="true" />
               <span>Keluar (Logout)</span>
             </button>
           </template>
@@ -277,7 +278,7 @@ import { authStore } from "../stores/auth";
 import { toastStore } from "../stores/toast";
 import api from "../services/api";
 import brandLogo from "../assets/logoperpus.png";
-import { Menu, X } from 'lucide-vue-next';
+import { LogOut, Menu, X } from 'lucide-vue-next';
 
 const router = useRouter();
 const route = useRoute();
