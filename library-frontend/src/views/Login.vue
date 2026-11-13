@@ -3,8 +3,7 @@
     <!-- Background foto sekolah sd027.jpg -->
     <div class="absolute inset-0" aria-hidden="true">
       <img :src="schoolImg" alt="" class="h-full w-full object-cover" />
-      <div class="absolute inset-0 bg-gradient-to-br from-[#0b2338]/90 via-[#0f2b47]/72 to-[#123350]/55"></div>
-      <div class="absolute inset-0 bg-[radial-gradient(700px_320px_at_20%_10%,rgba(127,184,232,0.22),transparent_65%)]"></div>
+      <div class="absolute inset-0 bg-[#123350]/72"></div>
     </div>
 
     <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
@@ -40,9 +39,11 @@
           <div class="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#123350] via-[#0b6fb8] to-[#7fb8e8]" aria-hidden="true"></div>
           <!-- Header Branding -->
           <div class="text-center mb-6">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#0b6fb8] to-[#123350] text-white shadow-lg shadow-[#0b6fb8]/30 mb-3">
-              <Library class="w-6 h-6" />
-            </div>
+            <img
+              :src="brandLogo"
+              alt="PerpusKu"
+              class="mx-auto mb-3 h-14 w-auto"
+            />
             <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">
               {{ isRegister ? 'Daftar Anggota Baru' : 'Selamat Datang Kembali' }}
             </h2>
@@ -280,7 +281,8 @@ import api from '../services/api';
 import { authStore } from '../stores/auth';
 import { toastStore } from '../stores/toast';
 import schoolImg from '../assets/library-frontend/sd027.jpg';
-import { Eye, EyeOff, Library, Lock, Mail, User } from 'lucide-vue-next';
+import brandLogo from '../assets/logoperpus.png';
+import { Eye, EyeOff, Lock, Mail, User } from 'lucide-vue-next';
 
 const router = useRouter();
 const route = useRoute();
