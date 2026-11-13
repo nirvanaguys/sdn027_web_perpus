@@ -126,10 +126,9 @@
               @click="handleLogout"
               title="Keluar dari akun"
               aria-label="Keluar dari akun"
-              class="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-50 cursor-pointer"
+              class="inline-flex items-center justify-center rounded-xl p-2 text-[#a6a6a6] transition-colors hover:bg-slate-100 hover:text-[#8a8a8a] cursor-pointer"
             >
-              <LogOut :size="15" :stroke-width="2" aria-hidden="true" />
-              Keluar
+              <LogOut :size="18" :stroke-width="2" aria-hidden="true" />
             </button>
           </template>
 
