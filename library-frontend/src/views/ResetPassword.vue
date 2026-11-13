@@ -2,7 +2,7 @@
   <div class="relative min-h-[88vh] overflow-hidden">
     <div class="absolute inset-0" aria-hidden="true">
       <img :src="schoolImg" alt="" class="h-full w-full object-cover" />
-      <div class="absolute inset-0 bg-gradient-to-br from-[#0b2338]/90 via-[#0f2b47]/72 to-[#123350]/55"></div>
+      <div class="absolute inset-0 bg-[#123350]/72"></div>
     </div>
 
     <div class="relative max-w-md mx-auto px-4 py-14">
@@ -118,7 +118,7 @@ import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import api from '../services/api';
 import { toastStore } from '../stores/toast';
-import schoolImg from '../assets/library-frontend/sd027.jpg';
+import schoolImg from '../assets/library-frontend/sekolah-hero.jpg';
 import { KeyRound, Lock, Mail } from 'lucide-vue-next';
 
 const route = useRoute();

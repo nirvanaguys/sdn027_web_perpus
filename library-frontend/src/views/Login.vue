@@ -1,11 +1,9 @@
 <template>
   <div class="relative min-h-[88vh] overflow-hidden">
-    <!-- Background foto sekolah sd027.jpg -->
+    <!-- Background foto sekolah (sama dengan hero katalog) -->
     <div class="absolute inset-0" aria-hidden="true">
       <img :src="schoolImg" alt="" class="h-full w-full object-cover" />
-      <div class="absolute inset-0 bg-[#123350]/35"></div>
-      <!-- Lebih gelap di kiri (tempat teks putih), transparan di kanan agar foto terlihat -->
-      <div class="absolute inset-0 bg-gradient-to-r from-[#0b2338]/55 via-[#0f2b47]/10 to-transparent"></div>
+      <div class="absolute inset-0 bg-[#123350]/72"></div>
     </div>
 
     <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
@@ -282,7 +280,7 @@ import { useRouter, useRoute } from 'vue-router';
 import api from '../services/api';
 import { authStore } from '../stores/auth';
 import { toastStore } from '../stores/toast';
-import schoolImg from '../assets/library-frontend/sd027.jpg';
+import schoolImg from '../assets/library-frontend/sekolah-hero.jpg';
 import brandLogo from '../assets/logoperpus.png';
 import { Eye, EyeOff, Lock, Mail, User } from 'lucide-vue-next';
 
