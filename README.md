@@ -1,8 +1,9 @@
 # Perpustakaan Digital SDN 027
 
 Website perpustakaan sekolah berbasis ebook. Koleksi buku (PDF/EPUB) disimpan di server
-sekolah dan dibaca **langsung di browser** — siswa tidak perlu mengunduh file, cukup login
-lalu membaca. Pustakawan mengurus katalog dan akun anggota dari satu panel admin.
+sekolah dan dibaca **langsung di browser** — siswa tidak perlu mengunduh file dan tidak perlu
+login untuk membaca. Akun hanya dipakai untuk Reading List dan riwayat baca. Pustakawan
+mengurus katalog dan akun anggota dari satu panel admin.
 
 Isi aplikasi:
 
@@ -23,38 +24,41 @@ Buku fisik (stok, rak, peminjaman) **tidak** termasuk: aplikasi ini murni perpus
 
 | Peran | Siapa | Bisa apa |
 |---|---|---|
-| **Anggota** | Siswa & guru | Lihat katalog, baca ebook, simpan reading list, lihat riwayat baca |
+| **Pengunjung** | Belum login | Lihat katalog & baca ebook langsung; tanpa Reading List/riwayat |
+| **Anggota** | Siswa & guru | Semua di atas + simpan reading list, lihat riwayat baca |
 | **Admin / Pustakawan** | Petugas perpustakaan | Semua di atas + kelola koleksi buku dan akun anggota |
 
-Pengunjung yang belum login tetap bisa **melihat katalog** (judul, sampul, sinopsis), tapi
-tombol **Baca Ebook** akan mengarahkan ke halaman login.
+Pengunjung yang belum login tetap bisa **melihat katalog** (judul, sampul, sinopsis) dan
+**membaca ebook langsung** tanpa login. Login hanya diperlukan untuk menyimpan **Reading
+List** dan mencatat **Riwayat Bacaan**.
 
 ---
 
-## Alur Anggota: dari Login sampai Membaca Buku
+## Alur Membaca: dari Katalog sampai Membaca Buku
 
 1. **Buka alamat website perpustakaan.** Halaman pertama adalah katalog — daftar semua buku
-   yang tersedia. Tidak perlu login untuk melihat-lihat.
+   yang tersedia. Tidak perlu login untuk melihat katalog maupun membaca ebook.
 2. **Cari buku yang diinginkan.** Ketik judul, nama penulis, penerbit, atau ISBN di kotak
    pencarian, lalu persempit dengan filter **Kategori** dan **Kelas**.
 3. **Klik salah satu buku** untuk membuka detailnya: sampul, sinopsis, penulis, penerbit,
    ISBN, kategori, jenjang kelas, dan ukuran berkas.
-4. **Klik tombol Masuk** (pojok kanan atas) jika belum punya sesi.
+4. **Opsional — klik tombol Masuk** (pojok kanan atas) jika ingin menyimpan Reading List dan
+   mencatat riwayat bacaan.
    - **Sudah punya akun:** isi email dan kata sandi, klik **Masuk Sekarang**.
    - **Belum punya akun:** pilih tab **Daftar Akun**, isi nama, email, dan kata sandi, lalu
      kirim. Akun langsung aktif dan Anda otomatis masuk tanpa menunggu persetujuan.
    - Setelah berhasil, Anda otomatis kembali ke halaman yang tadi dibuka.
-5. **Klik Baca Ebook.** Berkas ebook dibuka di halaman pembaca.
+5. **Klik Baca Ebook.** Berkas ebook langsung dibuka di halaman pembaca, tanpa perlu login.
 6. **Baca bukunya:**
    - *PDF*: tombol panah untuk halaman sebelumnya/berikutnya, kolom nomor halaman untuk
      melompat, dan kontrol zoom.
    - *EPUB*: tombol panah untuk berpindah halaman serta pengatur ukuran huruf (perkecil /
      perbesar).
-7. **Opsional — simpan ke Reading List.** Klik ikon simpan pada kartu buku untuk menandai
-   "mau dibaca nanti". Buka menu **Reading List** di navigasi atas untuk melihat daftarnya,
-   atau **Riwayat** untuk melihat buku yang sudah pernah dibuka.
-8. **Selesai.** Setiap buku yang dibuka otomatis tercatat di riwayat. Klik **Keluar** pada
-   menu akun jika memakai komputer bersama.
+7. **Opsional — simpan ke Reading List.** Jika sudah masuk, klik ikon simpan pada kartu buku
+   untuk menandai "mau dibaca nanti". Buka menu **Reading List** di navigasi atas untuk
+   melihat daftarnya, atau **Riwayat** untuk melihat buku yang sudah pernah dibuka.
+8. **Selesai.** Jika sudah masuk, setiap buku yang dibuka otomatis tercatat di riwayat. Klik
+   **Keluar** pada menu akun jika memakai komputer bersama.
 
 ### Lupa Kata Sandi
 

@@ -15,8 +15,9 @@
           <span class="block">SDN 027 Balikpapan Utara</span>
         </h1>
         <p class="mt-4 max-w-md text-sm leading-relaxed text-white/90">
-          Masuk untuk membaca ebook, menyimpan Reading List, dan melihat riwayat
-          bacaanmu. Akun baru otomatis menjadi anggota perpustakaan.
+          Masuk untuk menyimpan Reading List dan melihat riwayat bacaanmu.
+          Ebook tetap bisa dibaca langsung tanpa login. Akun baru otomatis
+          menjadi anggota perpustakaan.
         </p>
         </div>
       </div>
@@ -28,8 +29,9 @@
           <span class="block">SDN 027 Balikpapan Utara</span>
         </h1>
         <p class="mt-3 max-w-md mx-auto text-xs leading-relaxed text-white/90">
-          Masuk untuk membaca ebook, menyimpan Reading List, dan melihat riwayat
-          bacaanmu. Akun baru otomatis menjadi anggota perpustakaan.
+          Masuk untuk menyimpan Reading List dan melihat riwayat bacaanmu.
+          Ebook tetap bisa dibaca langsung tanpa login. Akun baru otomatis
+          menjadi anggota perpustakaan.
         </p>
       </div>
 

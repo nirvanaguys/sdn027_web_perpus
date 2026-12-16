@@ -525,8 +525,14 @@
               class="text-xs text-slate-600 leading-relaxed bg-[#eaf3fb] p-3.5 rounded-xl border border-[#0b6fb8]/20"
             >
               📖 <strong>Akses Membaca:</strong> Ebook ini dapat dibaca langsung
-              secara online menggunakan pembaca terintegrasi. Anda wajib masuk
-              (login) untuk membuka isi dokumen.
+              secara online menggunakan pembaca terintegrasi tanpa perlu login.
+              <template v-if="!authStore.isAuthenticated()">
+                Masuk ke akun hanya diperlukan untuk menyimpan buku ke Reading
+                List dan mencatat Riwayat Bacaan.
+              </template>
+              <template v-else>
+                Reading List dan Riwayat Bacaan tersimpan otomatis di akun Anda.
+              </template>
             </div>
 
             <div class="flex items-center justify-end gap-3 pt-2">
