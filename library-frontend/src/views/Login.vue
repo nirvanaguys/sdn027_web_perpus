@@ -211,16 +211,26 @@
                     id="reg-pass"
                     v-model="regPassword"
                     @input="regErrors.password = null"
-                    type="password"
+                    :type="showRegPassword ? 'text' : 'password'"
                     required
                     minlength="8"
                     autocomplete="new-password"
                     placeholder="••••••••"
                     :aria-invalid="!!regErrors.password"
                     :aria-describedby="regErrors.password ? 'reg-pass-err' : undefined"
-                    class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-xl text-sm focus:bg-white outline-none transition"
+                    class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border rounded-xl text-sm focus:bg-white outline-none transition"
                     :class="regErrors.password ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500 focus:ring-2 focus:ring-rose-200' : 'border-slate-200 focus:border-[#0b6fb8]/50 focus:ring-2 focus:ring-[#0b6fb8]/25'"
                   />
+                  <button
+                    type="button"
+                    @click="showRegPassword = !showRegPassword"
+                    :aria-pressed="showRegPassword"
+                    :aria-label="showRegPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
+                    class="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 cursor-pointer"
+                  >
+                    <EyeOff v-if="showRegPassword" class="w-4 h-4" />
+                    <Eye v-else class="w-4 h-4" />
+                  </button>
                 </div>
                 <p v-if="regErrors.password" id="reg-pass-err" class="mt-1 text-xs text-rose-600 font-medium">
                   {{ Array.isArray(regErrors.password) ? regErrors.password[0] : regErrors.password }}
@@ -236,16 +246,26 @@
                     id="reg-pass2"
                     v-model="regPasswordConfirm"
                     @input="regErrors.password_confirmation = null"
-                    type="password"
+                    :type="showRegPasswordConfirm ? 'text' : 'password'"
                     required
                     minlength="8"
                     autocomplete="new-password"
                     placeholder="••••••••"
                     :aria-invalid="!!regErrors.password_confirmation"
                     :aria-describedby="regErrors.password_confirmation ? 'reg-pass2-err' : undefined"
-                    class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-xl text-sm focus:bg-white outline-none transition"
+                    class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border rounded-xl text-sm focus:bg-white outline-none transition"
                     :class="regErrors.password_confirmation ? 'border-rose-400 bg-rose-50/20 focus:border-rose-500 focus:ring-2 focus:ring-rose-200' : 'border-slate-200 focus:border-[#0b6fb8]/50 focus:ring-2 focus:ring-[#0b6fb8]/25'"
                   />
+                  <button
+                    type="button"
+                    @click="showRegPasswordConfirm = !showRegPasswordConfirm"
+                    :aria-pressed="showRegPasswordConfirm"
+                    :aria-label="showRegPasswordConfirm ? 'Sembunyikan konfirmasi kata sandi' : 'Tampilkan konfirmasi kata sandi'"
+                    class="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 cursor-pointer"
+                  >
+                    <EyeOff v-if="showRegPasswordConfirm" class="w-4 h-4" />
+                    <Eye v-else class="w-4 h-4" />
+                  </button>
                 </div>
                 <p v-if="regErrors.password_confirmation" id="reg-pass2-err" class="mt-1 text-xs text-rose-600 font-medium">
                   {{ Array.isArray(regErrors.password_confirmation) ? regErrors.password_confirmation[0] : regErrors.password_confirmation }}
@@ -291,6 +311,8 @@ const route = useRoute();
 
 const isRegister = ref(false);
 const showPassword = ref(false);
+const showRegPassword = ref(false);
+const showRegPasswordConfirm = ref(false);
 const loading = ref(false);
 
 // Login state
