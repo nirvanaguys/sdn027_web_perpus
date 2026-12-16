@@ -49,7 +49,6 @@
           </router-link>
 
           <router-link
-            v-if="authStore.isAuthenticated()"
             to="/history"
             class="rounded-full px-4 py-2 text-sm font-semibold transition-colors"
             :class="
@@ -63,7 +62,6 @@
           </router-link>
 
           <router-link
-            v-if="authStore.isAuthenticated()"
             to="/reading-list"
             class="rounded-full px-4 py-2 text-sm font-semibold transition-colors"
             :class="
@@ -185,26 +183,24 @@
           <span>Katalog Ebook</span>
         </router-link>
 
-        <template v-if="authStore.isAuthenticated()">
-          <router-link
-            @click="mobileMenuOpen = false"
-            to="/history"
-            class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition"
-            :class="$route.path === '/history' ? 'bg-[#eef6fc] text-[#0c4a7a]' : 'text-slate-700 hover:bg-slate-50'"
-          >
-            
-            <span>Riwayat</span>
-          </router-link>
-          <router-link
-            @click="mobileMenuOpen = false"
-            to="/reading-list"
-            class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition"
-            :class="$route.path === '/reading-list' ? 'bg-[#eef6fc] text-[#0c4a7a]' : 'text-slate-700 hover:bg-slate-50'"
-          >
-            
-            <span>Reading List</span>
-          </router-link>
-        </template>
+        <router-link
+          @click="mobileMenuOpen = false"
+          to="/history"
+          class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition"
+          :class="$route.path === '/history' ? 'bg-[#eef6fc] text-[#0c4a7a]' : 'text-slate-700 hover:bg-slate-50'"
+        >
+          
+          <span>Riwayat</span>
+        </router-link>
+        <router-link
+          @click="mobileMenuOpen = false"
+          to="/reading-list"
+          class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition"
+          :class="$route.path === '/reading-list' ? 'bg-[#eef6fc] text-[#0c4a7a]' : 'text-slate-700 hover:bg-slate-50'"
+        >
+          
+          <span>Reading List</span>
+        </router-link>
 
         <router-link
           v-if="authStore.isAdmin()"

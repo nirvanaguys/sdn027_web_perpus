@@ -82,8 +82,13 @@ router.beforeEach((to, from, next) => {
   }
 
   if (to.meta.requiresAuth && !isAuthenticated) {
+    const authMessages = {
+      "/history": "Silakan masuk untuk melihat Riwayat Bacaan.",
+      "/reading-list": "Silakan masuk untuk membuka Reading List.",
+    };
     toastStore.warning(
-      "Silakan masuk ke akun Anda terlebih dahulu untuk membaca ebook.",
+      authMessages[to.path] ||
+        "Silakan masuk ke akun Anda terlebih dahulu.",
     );
     return next({ path: "/login", query: { redirect: to.fullPath } });
   }
