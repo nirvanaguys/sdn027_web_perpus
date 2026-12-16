@@ -1,7 +1,7 @@
 <template>
   <div
     ref="readerContainer"
-    class="min-h-screen bg-[#081a2a] text-slate-100 flex flex-col select-none overflow-hidden"
+    class="flex h-[100dvh] min-h-0 flex-col select-none overflow-hidden bg-[#081a2a] text-slate-100"
   >
     <!-- Top Bar Navigation & Controls -->
     <header class="border-b border-white/10 bg-[#0d2439]/92 px-4 py-3 z-30 shrink-0 backdrop-blur-md">
@@ -109,7 +109,7 @@
     </header>
 
     <!-- Main Viewport -->
-    <div class="flex-1 relative overflow-hidden flex flex-col justify-center items-center">
+    <div class="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden">
       <!-- Loading State -->
       <div v-if="loading" class="text-center space-y-4 p-8">
         <div class="w-12 h-12 border-4 border-[#0b6fb8]/25 border-t-[#4a9fdd] rounded-full animate-spin mx-auto"></div>
@@ -375,6 +375,8 @@ const renderPdfPage = async (pageNumber) => {
 const queueRenderPage = (num) => {
   pdfCurrentPage.value = num;
   inputPage.value = num;
+  // Mulai setiap halaman dari atas, bukan meneruskan posisi scroll halaman lama.
+  pdfScrollContainer.value?.scrollTo({ top: 0, left: 0 });
   renderPdfPage(num);
 };
 

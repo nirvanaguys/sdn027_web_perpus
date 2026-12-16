@@ -407,17 +407,18 @@
     >
       <div
         v-if="selectedDetailBook"
-        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md"
         @click.self="selectedDetailBook = null"
       >
         <div
+          ref="detailModal"
           role="dialog"
           aria-modal="true"
           aria-labelledby="detail-book-title"
-          class="max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl max-w-lg w-full border border-slate-100"
+          class="flex max-h-[90vh] max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-2xl"
         >
           <div
-            class="flex gap-4 p-6 text-white relative overflow-hidden"
+            class="flex shrink-0 gap-4 p-6 text-white relative overflow-hidden"
             :class="
               selectedDetailBook.cover_url
                 ? 'bg-[#0f2b47]'
@@ -470,7 +471,7 @@
             </div>
           </div>
 
-          <div class="p-6 space-y-4">
+          <div class="min-h-0 flex-1 overflow-y-auto p-6 space-y-4">
             <!-- Book Metadata -->
             <div
               class="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-100 text-xs"
@@ -534,32 +535,34 @@
                 Reading List dan Riwayat Bacaan tersimpan otomatis di akun Anda.
               </template>
             </div>
+          </div>
 
-            <div class="flex items-center justify-end gap-3 pt-2">
-              <button
-                type="button"
-                @click="selectedDetailBook = null"
-                class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
-              >
-                Tutup
-              </button>
-              <button
-                v-if="selectedDetailBook.has_ebook"
-                type="button"
-                @click="handleReadBook(selectedDetailBook)"
-                class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#0b6fb8] hover:bg-[#0a5a94] transition flex items-center gap-2 cursor-pointer"
-              >
-                <span>Baca Ebook Sekarang</span>
-              </button>
-              <button
-                v-else
-                disabled
-                class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-400 bg-slate-100 border border-slate-200 cursor-not-allowed flex items-center gap-2"
-              >
-                <AlertCircle class="w-4 h-4" />
-                <span>Berkas Ebook Belum Tersedia</span>
-              </button>
-            </div>
+          <div
+            class="flex shrink-0 flex-col-reverse gap-2.5 border-t border-slate-100 bg-white p-4 sm:flex-row sm:items-center sm:justify-end sm:gap-3 sm:p-5"
+          >
+            <button
+              type="button"
+              @click="selectedDetailBook = null"
+              class="w-full rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 cursor-pointer sm:w-auto"
+            >
+              Tutup
+            </button>
+            <button
+              v-if="selectedDetailBook.has_ebook"
+              type="button"
+              @click="handleReadBook(selectedDetailBook)"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0b6fb8] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0a5a94] cursor-pointer sm:w-auto"
+            >
+              <span>Baca Ebook Sekarang</span>
+            </button>
+            <button
+              v-else
+              disabled
+              class="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-5 py-2.5 text-sm font-semibold text-slate-400 cursor-not-allowed sm:w-auto"
+            >
+              <AlertCircle class="w-4 h-4" />
+              <span>Berkas Ebook Belum Tersedia</span>
+            </button>
           </div>
         </div>
       </div>
@@ -568,7 +571,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount, nextTick } from "vue";
 import { useRouter } from "vue-router";
 import api, { assetUrl } from "../services/api";
 import { authStore } from "../stores/auth";
@@ -597,6 +600,7 @@ const selectedCategory = ref("");
 const selectedGrade = ref("");
 
 const selectedDetailBook = ref(null);
+const detailModal = ref(null);
 const savedBookIds = ref(new Set());
 // ID buku yang gambar sampulnya gagal dimuat -> tampilkan fallback gradien.
 const brokenCovers = ref(new Set());
@@ -664,6 +668,11 @@ const filteredBooks = computed(() => allBooks.value);
 
 const openDetail = (book) => {
   selectedDetailBook.value = book;
+  // Modal memakai v-if sehingga elemen baru; tetap reset scroll agar posisi
+  // baca sebelumnya tidak terbawa saat membuka buku lain.
+  nextTick(() => {
+    detailModal.value?.scrollTo({ top: 0, left: 0 });
+  });
 };
 
 const onCoverError = (book) => {

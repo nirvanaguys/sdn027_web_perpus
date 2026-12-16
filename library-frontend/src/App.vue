@@ -2,13 +2,14 @@
   <div
     class="min-h-screen bg-[#f5f7fa] flex flex-col font-sans selection:bg-[#0b6fb8] selection:text-white text-slate-900"
   >
-    <Navbar />
-    <main class="flex-1">
+    <Navbar v-if="!isReader" />
+    <main :class="isReader ? '' : 'flex-1'">
       <router-view />
     </main>
 
     <!-- Footer -->
     <footer
+      v-if="!isReader"
       class="relative mt-16 overflow-hidden border-t border-white/10 bg-[#0b2236] text-white/80"
     >
       <div
@@ -90,7 +91,14 @@
 </template>
 
 <script setup>
+import { computed } from "vue";
+import { useRoute } from "vue-router";
 import Navbar from "./components/Navbar.vue";
 import ToastContainer from "./components/ToastContainer.vue";
 import brandLogo from "./assets/logoperpus.png";
+
+const route = useRoute();
+// Pembaca ebook tampil layar penuh: tanpa navbar & footer global agar kontrol
+// paginasi PDF selalu muat di viewport (mis. 1280x800).
+const isReader = computed(() => route.name === "EbookReader");
 </script>
