@@ -59,8 +59,10 @@
                 <X class="w-4 h-4" />
               </button>
               <span
-                class="mr-1 hidden shrink-0 items-center gap-1.5 rounded-xl bg-[#0f2b47] px-3.5 py-2.5 text-xs font-bold text-white sm:inline-flex"
+                class="mr-1 hidden shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-semibold text-slate-500 sm:inline-flex"
+                aria-label="Jumlah koleksi ebook"
               >
+                <BookOpen class="h-3.5 w-3.5" aria-hidden="true" />
                 {{ pagination.total }} Ebook
               </span>
             </div>
@@ -305,7 +307,14 @@
             </div>
 
             <!-- Action Area: Detail & Baca Online -->
-            <div class="mt-auto pt-5 grid grid-cols-[1fr_auto_1fr] gap-2">
+            <div
+              class="mt-auto grid gap-2 pt-5"
+              :class="
+                authStore.isAuthenticated()
+                  ? 'grid-cols-[1fr_auto_1fr]'
+                  : 'grid-cols-2'
+              "
+            >
               <button
                 @click="openDetail(book)"
                 class="flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200 cursor-pointer"
@@ -577,7 +586,7 @@ import api, { assetUrl } from "../services/api";
 import { authStore } from "../stores/auth";
 import { toastStore } from "../stores/toast";
 import schoolImg from "../assets/library-frontend/sekolah-hero.jpg";
-import { AlertCircle, Bookmark, Search, X } from 'lucide-vue-next';
+import { AlertCircle, Bookmark, BookOpen, Search, X } from 'lucide-vue-next';
 import {
   useCatalog,
   GRADES as gradeLevels,
